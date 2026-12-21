@@ -36,6 +36,10 @@
       <thead><tr><th></th><th>회사</th><th>기간</th><th>역할 · 담당 업무</th></tr></thead>
       <tbody>${rows.map((r, i) => `<tr><td><span class="n">${i + 1}</span></td><td><b>${esc(r.company)}</b></td><td>${esc(r.period)}</td><td>${esc(r.role)}<br><span class="muted">${lines(r.duties)}</span></td></tr>`).join("")}</tbody></table>`;
   };
+  const historyList = c => !(c.history || []).length ? "" : `<div class="history"><h4>진행 프로젝트 <span>${c.history.length}</span></h4><ol>${c.history.map(line => {
+      const [name, when, who] = line.split("|").map(x => x.trim());
+      return `<li><b>${esc(name)}</b>${when ? `<span>${esc(when)}</span>` : ""}${who ? `<span>${esc(who)}</span>` : ""}</li>`;
+    }).join("")}</ol></div>`;
   const card = p => `<button type="button" class="card" data-id="${esc(p.id)}" data-type="${esc(p.type)}">
       <div class="ph">${img(p.images[0], p.title + " 대표 이미지")}</div>
       ${p.type ? `<small>${esc(p.type)}</small>` : ""}
@@ -52,6 +56,7 @@
           <div><h3>${esc(c.ko)}</h3><p class="muted">${lines(c.desc)}</p></div>
         </div>
         ${careerTable(c)}
+        ${historyList(c)}
         ${types.length ? `<div class="chips" role="group" aria-label="${esc(c.ko)} 유형">${["전체", ...types].map((t, k) => `<button type="button" aria-pressed="${k === 0}" data-f="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
         <div class="grid">${list.map(card).join("") || `<p class="empty">곧 작업물이 올라옵니다.</p>`}</div>
       </div>

@@ -129,3 +129,12 @@ footer{font-size:13px;color:#8f897e;padding:24px 0 40px;border-top:1px solid #2a
 .info a.out{display:inline-block;margin-top:14px;font-weight:700;color:var(--text)}
 .empty{color:var(--muted);padding:24px 0}
 .gal .nav[hidden],.gal .count[hidden]{display:none}
+.history{margin-bottom:48px}
+.history h4{font-size:14px;color:var(--sub);margin:0 0 10px}
+.history h4 span{font-family:Anton,sans-serif;font-weight:400;margin-left:6px}
+.history ol{list-style:none;margin:0;padding:0;border-top:2px solid currentColor;display:grid;grid-template-columns:1fr}
+@media(min-width:900px){.history ol{grid-template-columns:1fr 1fr;column-gap:32px}}
+.history li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.cat.dark .history li{border-color:#2f2e2b}
+.history li span{font-size:14px;color:var(--muted)}
+.cat.dark .history li span{color:#b9b2a6}
