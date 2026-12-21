@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 21. 오후 8:33:05
+// 마지막 저장: 2026. 12. 21. 오후 8:40:26
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -16,33 +16,6 @@ const SITE = {
 
 const CATEGORIES = [
   {
-    "id": "proposal",
-    "en1": "Pro",
-    "en2": "posal",
-    "ko": "제안서",
-    "desc": "공공기관·기업 대상 제안서 기획과 디자인. 제안 배경부터 결과까지 정리합니다.",
-    "career": true,
-    "types": []
-  },
-  {
-    "id": "kiosk",
-    "en1": "Kiosk",
-    "en2": "Contents",
-    "ko": "키오스크 콘텐츠",
-    "desc": "설치 장소와 사용자 흐름에 맞춘 키오스크 화면 구성과 콘텐츠.",
-    "career": true,
-    "types": []
-  },
-  {
-    "id": "hospital",
-    "en1": "Hospital",
-    "en2": "Contents",
-    "ko": "병원 콘텐츠",
-    "desc": "대기실 영상, 안내물, 홍보물 등 병원 환경에 맞춘 콘텐츠.",
-    "career": true,
-    "types": []
-  },
-  {
     "id": "ai",
     "en1": "AI",
     "en2": "Contents",
@@ -55,6 +28,33 @@ const CATEGORIES = [
       "웹사이트",
       "AI 응용"
     ]
+  },
+  {
+    "id": "kiosk",
+    "en1": "Kiosk",
+    "en2": "Contents",
+    "ko": "키오스크 콘텐츠",
+    "desc": "설치 장소와 사용자 흐름에 맞춘 키오스크 화면 구성과 콘텐츠.",
+    "career": true,
+    "types": []
+  },
+  {
+    "id": "proposal",
+    "en1": "Pro",
+    "en2": "posal",
+    "ko": "제안서",
+    "desc": "공공기관·기업 대상 제안서 기획과 디자인. 제안 배경부터 결과까지 정리합니다.",
+    "career": true,
+    "types": []
+  },
+  {
+    "id": "hospital",
+    "en1": "Hospital",
+    "en2": "Contents",
+    "ko": "병원 콘텐츠",
+    "desc": "대기실 영상, 안내물, 홍보물 등 병원 환경에 맞춘 콘텐츠.",
+    "career": true,
+    "types": []
   }
 ];
 
