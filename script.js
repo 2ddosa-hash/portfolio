@@ -1,0 +1,114 @@
+// 포트폴리오 화면 그리기
+// 내용은 data/projects.js 에서 읽어 옵니다. 이 파일은 고칠 필요가 없어요.
+{
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const lines = v => esc(v).replace(/\n/g, "<br>");
+  const img = (src, alt, lazy = true) => src ? `<img src="${esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""}>` : `<span>${esc(alt)}</span>`;
+  const shown = PROJECTS.filter(p => p.visible !== false);
+  const catNo = i => String(i + 1).padStart(2, "0");
+
+  // 메뉴, 첫 화면
+  $("nav").innerHTML = `<a href="#about">ABOUT</a>` + CATEGORIES.map(c => `<a href="#${esc(c.id)}">${esc(c.ko)}</a>`).join("") + `<a href="#contact">CONTACT</a>`;
+  $("who").textContent = [SITE.name, SITE.role].filter(Boolean).join(" · ");
+  $("intro").textContent = SITE.intro;
+  $("photo").innerHTML = img(SITE.photo, "프로필 사진", false);
+  $("meta-cats").textContent = CATEGORIES.map(c => c.ko).join(" · ");
+  $("meta-year").textContent = new Date().getFullYear();
+
+  // 목차
+  $("toc").innerHTML = CATEGORIES.map((c, i) =>
+    `<li><a href="#${esc(c.id)}"><em>${catNo(i)}</em><b>${esc(c.ko)}</b><span>프로젝트 ${shown.filter(p => p.category === c.id).length}</span></a></li>`).join("") +
+    `<li><a href="#about"><em>+</em><b>자기소개 · 경력</b><span>ABOUT</span></a></li>`;
+
+  // 소개, 전체 경력
+  $("about-photo").innerHTML = img(SITE.aboutPhoto, "작업 사진");
+  $("about-text").innerHTML = lines(SITE.about);
+  const catName = id => CATEGORIES.find(c => c.id === id)?.ko || "";
+  $("timeline").innerHTML = CAREERS.map(r =>
+    `<div><span>${esc(r.period)}</span><p style="margin:0">${esc(r.company)} · ${esc(r.role)}<br><small class="muted">${esc(r.categories.map(catName).join(", "))}</small></p></div>`).join("");
+
+  // 분야별 섹션
+  const careerTable = c => {
+    const rows = CAREERS.filter(r => r.categories.includes(c.id));
+    if (!c.career || !rows.length) return "";
+    return `<table class="career"><caption>${esc(c.ko)} 경력</caption>
+      <thead><tr><th></th><th>회사</th><th>기간</th><th>역할 · 담당 업무</th></tr></thead>
+      <tbody>${rows.map((r, i) => `<tr><td><span class="n">${i + 1}</span></td><td><b>${esc(r.company)}</b></td><td>${esc(r.period)}</td><td>${esc(r.role)}<br><span class="muted">${lines(r.duties)}</span></td></tr>`).join("")}</tbody></table>`;
+  };
+  const card = p => `<button type="button" class="card" data-id="${esc(p.id)}" data-type="${esc(p.type)}">
+      <div class="ph">${img(p.images[0], p.title + " 대표 이미지")}</div>
+      ${p.type ? `<small>${esc(p.type)}</small>` : ""}
+      <h4>${esc(p.title)}</h4>
+      <p class="muted">${esc(p.summary)}</p>
+    </button>`;
+  $("cats").innerHTML = CATEGORIES.map((c, i) => {
+    const list = shown.filter(p => p.category === c.id);
+    const types = (c.types || []).filter(t => list.some(p => p.type === t));
+    return `<section class="cat${i % 2 ? " dark" : ""}" id="${esc(c.id)}">
+      <div class="wrap">
+        <div class="cat-head">
+          <div><p class="no">${catNo(i)}</p><h2 class="big">${esc(c.en1)}<br><span>${esc(c.en2)}</span></h2></div>
+          <div><h3>${esc(c.ko)}</h3><p class="muted">${lines(c.desc)}</p></div>
+        </div>
+        ${careerTable(c)}
+        ${types.length ? `<div class="chips" role="group" aria-label="${esc(c.ko)} 유형">${["전체", ...types].map((t, k) => `<button type="button" aria-pressed="${k === 0}" data-f="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
+        <div class="grid">${list.map(card).join("") || `<p class="empty">곧 작업물이 올라옵니다.</p>`}</div>
+      </div>
+    </section>`;
+  }).join("");
+
+  document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    g.nextElementSibling.querySelectorAll(".card").forEach(c => c.hidden = b.dataset.f !== "전체" && c.dataset.type !== b.dataset.f);
+  }));
+
+  // 연락처
+  const contacts = [];
+  if (SITE.email) contacts.push(["EMAIL", `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`]);
+  (SITE.sns || []).forEach(s => s.url && /^https:\/\//.test(s.url) && contacts.push([esc(s.name || "SNS"), `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https:\/\//, ""))}</a>`]));
+  $("contact-list").innerHTML = contacts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("") || `<div><dt>EMAIL</dt><dd>관리자 페이지에서 이메일을 입력해 주세요</dd></div>`;
+  $("footer").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
+
+  // 상세 팝업
+  const modal = $("modal"), slides = $("slides"), thumbs = $("thumbs");
+  let n = 0, cur = 0, opener = null;
+  const mark = () => { $("count").textContent = `${cur + 1} / ${n}`; [...thumbs.children].forEach((b, k) => b.setAttribute("aria-current", k === cur)); };
+  const go = k => { cur = Math.max(0, Math.min(n - 1, k)); slides.children[cur]?.scrollIntoView({block: "nearest", inline: "start"}); mark(); };
+  slides.addEventListener("scroll", () => { const k = Math.round(slides.scrollLeft / slides.clientWidth); if (k !== cur) { cur = k; mark(); } });
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${lines(v)}</dd>` : "";
+  const part = (k, v) => v ? `<h4>${k}</h4><p>${lines(v)}</p>` : "";
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest(".card"); if (!el) return;
+    const p = PROJECTS.find(x => x.id === el.dataset.id); if (!p) return;
+    const c = CATEGORIES.find(x => x.id === p.category), i = CATEGORIES.indexOf(c);
+    opener = el; cur = 0;
+    const pics = p.images.length ? p.images : [""];
+    n = pics.length;
+    slides.innerHTML = pics.map((src, k) => src ? `<img src="${esc(src)}" alt="${esc(p.title)} 이미지 ${k + 1}">` : `<div class="ph">이미지 준비 중</div>`).join("");
+    thumbs.innerHTML = n > 1 ? pics.map((src, k) => `<button type="button" aria-label="이미지 ${k + 1} 보기">${src ? `<img src="${esc(src)}" alt="">` : k + 1}</button>`).join("") : "";
+    $("prev").parentElement.hidden = $("count").hidden = n < 2;
+    $("m-cat").textContent = `${catNo(i)} ${c?.ko || ""}${p.type ? " · " + p.type : ""}`;
+    $("m-title").textContent = p.title;
+    const dl = row("클라이언트", p.client) + row("역할", p.role) + row("사용 도구", p.tools) + row("시간 단축", p.timeSaved) + row("직접 다듬은 부분", p.refined);
+    $("m-body").innerHTML = (dl ? `<dl>${dl}</dl>` : "") + part("개요", p.overview) +
+      (p.tasks?.length ? `<h4>${p.category === "ai" ? "작업 과정" : "내가 한 일"}</h4><ul>${p.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
+      part("결과", p.result) + (p.link && /^https:\/\//.test(p.link) ? `<a class="out" href="${esc(p.link)}" target="_blank" rel="noopener">사이트 보기 ↗</a>` : "");
+    modal.hidden = false; document.body.style.overflow = "hidden";
+    slides.scrollLeft = 0; mark(); $("close").focus();
+  });
+  thumbs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...thumbs.children].indexOf(b)); });
+  $("prev").addEventListener("click", () => go(cur - 1));
+  $("next").addEventListener("click", () => go(cur + 1));
+  const close = () => { modal.hidden = true; document.body.style.overflow = ""; opener?.focus(); };
+  $("close").addEventListener("click", close);
+  modal.addEventListener("click", e => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", e => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") go(cur - 1);
+    if (e.key === "ArrowRight") go(cur + 1);
+  });
+}

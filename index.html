@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포트폴리오</title>
+<meta name="claude:search" content="재취업용 개인 포트폴리오 사이트입니다. 블랙, 오프화이트, 베이지 3색과 굵은 영문 대문자 제목으로 소개, 경력, 분야별 작업물 카드와 상세 팝업, 연락처를 보여 줍니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="data/projects.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home">PORTFOLIO</a>
+    <nav aria-label="주요 메뉴" id="nav"></nav>
+  </div>
+</header>
+
+<section class="hero dark" id="home">
+  <div class="wrap">
+    <div>
+      <h1 class="big"><small>Creative Portfolio</small>Port<br><span>folio</span></h1>
+      <p class="who" id="who"></p>
+      <p class="muted" id="intro"></p>
+      <a class="btn" href="#contents">작업물 보기 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div>
+      <div class="ph photo" id="photo"></div>
+      <div class="meta"><span id="meta-cats"></span><span id="meta-year"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contents" id="contents">
+  <div class="wrap">
+    <h2 class="big">Con<br>tents</h2>
+    <ol class="toc" id="toc"></ol>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2 class="big">About<br><span>Me</span></h2>
+    <div class="ph photo" id="about-photo"></div>
+    <div>
+      <p id="about-text"></p>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </div>
+</section>
+
+<div id="cats"></div>
+
+<section class="contact dark" id="contact">
+  <div class="wrap">
+    <h2 class="big">Get in<br><span>Touch</span></h2>
+    <dl id="contact-list"></dl>
+  </div>
+  <div class="wrap"><footer id="footer"></footer></div>
+</section>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="box">
+    <div class="gal">
+      <div class="stage">
+        <div class="slides" id="slides" tabindex="0" aria-label="프로젝트 이미지"></div>
+        <span class="count" id="count"></span>
+        <div class="nav"><button type="button" id="prev" aria-label="이전 이미지">‹</button><button type="button" id="next" aria-label="다음 이미지">›</button></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="info">
+      <button type="button" class="x" id="close" aria-label="닫기">✕</button>
+      <small id="m-cat"></small>
+      <h3 id="m-title"></h3>
+      <div id="m-body"></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
