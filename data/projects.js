@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 21. 오후 9:50:14
+// 마지막 저장: 2026. 12. 21. 오후 11:08:04
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -39,9 +39,9 @@ const CATEGORIES = [
     "types": [],
     "history": [
       "- 김포시청 환경전광판 ㅣ 2026ㅣ",
-      "- 수원매원초등학교 전광판 ㅣ2026ㅣ",
-      "- 신영시장 전광판 ㅣ2025ㅣ",
-      "- 간석자유시장 전광판 ㅣ2023ㅣ"
+      "- 매원초등학교 시청각실 무대 LED 안내전광판 설치 제안 ㅣ2025ㅣ",
+      "- 신영시장 홍보전광판 제작 및 설치 ㅣ2025ㅣ",
+      "- 간석자유시장 미디어 전광판 제작 및 설치 ㅣ2023ㅣ"
     ]
   },
   {
@@ -121,66 +121,76 @@ const PROJECTS = [
     "id": "proposal-02",
     "category": "proposal",
     "type": "",
-    "title": "제안서 프로젝트 2",
-    "summary": "한 줄 요약이 들어갑니다.",
+    "title": "매원초등학교 시청각실 무대 LED 안내전광판 설치 제안",
+    "summary": "수원매원초등학교 시청각실 무대에 고해상도 LED 전광판과 전자교탁 시스템을 구축하는 제안",
     "client": "기관·기업 유형",
     "role": "맡은 역할",
-    "overview": "프로젝트 배경과 목표가 2~3문장 들어갑니다.",
+    "overview": "매원초등학교 시청각실 무대 LED 안내전광판 설치 제안",
     "tasks": [
-      "담당 업무 1",
-      "담당 업무 2",
-      "담당 업무 3"
+      "전광판과 전자교탁 시스템 구성, 설치 일정 및 사후관리 방안 정리"
     ],
     "result": "",
     "tools": "",
     "timeSaved": "",
     "refined": "",
     "link": "",
-    "images": [],
+    "images": [
+      "images/proposal-02-mxxa7etg.jpg",
+      "images/proposal-02-mxxa7ui9.jpg",
+      "images/proposal-02-mxxa7xyn.jpg"
+    ],
     "visible": true
   },
   {
     "id": "proposal-03",
     "category": "proposal",
     "type": "",
-    "title": "제안서 프로젝트 3",
-    "summary": "한 줄 요약이 들어갑니다.",
+    "title": "신영시장 홍보전광판  제작 및 설치",
+    "summary": "홍보전광판 제작 및 설치",
     "client": "기관·기업 유형",
     "role": "맡은 역할",
-    "overview": "프로젝트 배경과 목표가 2~3문장 들어갑니다.",
+    "overview": "신영시장의 상황을 고려한 송출시스템 설계, 확장성을 고려한 장비 선정 및 설계 ",
     "tasks": [
-      "담당 업무 1",
-      "담당 업무 2",
-      "담당 업무 3"
+      "기획: 업무프로세스를 반영한 시스템 구성 방향 설정",
+      "설계: 효율성·안정성·편리성을 고려한 구성요소별 시스템 설계",
+      "구현 방안: 최신 검증시스템을 활용한 설계·시공 계획 제시"
     ],
     "result": "",
     "tools": "",
     "timeSaved": "",
     "refined": "",
     "link": "",
-    "images": [],
+    "images": [
+      "images/proposal-03-mxxaeh6b.jpg",
+      "images/proposal-03-mxxaeoof.jpg",
+      "images/proposal-03-mxxaerr4.jpg"
+    ],
     "visible": true
   },
   {
     "id": "proposal-04",
     "category": "proposal",
     "type": "",
-    "title": "제안서 프로젝트 4",
-    "summary": "한 줄 요약이 들어갑니다.",
+    "title": "간석자유시장 미디어 전광판 제작 및 설치",
+    "summary": "프로젝트의 업무프로세스를 적극 반영한 LED 전광판 시스템의 효율화와 안정화, 편리화를 고려하여 설계",
     "client": "기관·기업 유형",
     "role": "맡은 역할",
-    "overview": "프로젝트 배경과 목표가 2~3문장 들어갑니다.",
+    "overview": "고품질, 안정성의 LED 전광판 설계 및 간석자유시장의 상황을 고려한 송출시스템 설계, 확장성을 고려한 장비 선정 및 설계",
     "tasks": [
-      "담당 업무 1",
-      "담당 업무 2",
-      "담당 업무 3"
+      "기획: 사업 이해, 추진 전략, 품질·유지관리 순으로 내용 구성",
+      "디자인: 딥그린과 오렌지 색상, 카드형 레이아웃 적용",
+      "시각화: 시스템 구축 범위와 성공 요소는 도식으로, 유지보수 구조는 사진과 도면으로 표현"
     ],
     "result": "",
     "tools": "",
     "timeSaved": "",
     "refined": "",
     "link": "",
-    "images": [],
+    "images": [
+      "images/proposal-04-mxxaqj8w.jpg",
+      "images/proposal-04-mxxaqoxw.jpg",
+      "images/proposal-04-mxxaqs89.jpg"
+    ],
     "visible": true
   },
   {
@@ -203,7 +213,7 @@ const PROJECTS = [
     "refined": "",
     "link": "",
     "images": [],
-    "visible": true
+    "visible": false
   },
   {
     "id": "kiosk-01",
@@ -430,21 +440,23 @@ const PROJECTS = [
     "category": "ai",
     "type": "카드뉴스",
     "title": "병원 건강정보 카드뉴스",
-    "summary": "예: 겨울철 독감 예방 5가지",
+    "summary": "겨울철 건강관리",
     "client": "",
     "role": "",
     "overview": "병원 환자와 보호자를 위한 건강정보 카드뉴스 시리즈. 병원 콘텐츠 경력을 AI 작업으로 이어 갑니다.",
     "tasks": [
-      "AI로 만든 부분",
-      "직접 다듬은 부분",
-      "최종 결과물"
+      "디자인 캔버스에서 문구·색상 즉시 수정 가능, PNG로 내보내 바로 업로드 가능"
     ],
     "result": "",
     "tools": "사용한 AI 도구 이름",
     "timeSaved": "기존 방식 대비 줄어든 작업 시간",
     "refined": "사람이 직접 고친 부분",
     "link": "",
-    "images": [],
+    "images": [
+      "images/ai-01-mxxbv17q.png",
+      "images/ai-01-mxxbv4ns.png",
+      "images/ai-01-mxxbv7zn.png"
+    ],
     "visible": true
   },
   {
@@ -457,16 +469,18 @@ const PROJECTS = [
     "role": "",
     "overview": "AI 트렌드와 업계 소식을 정기적으로 정리한 시리즈. 운영 계정이 있으면 팔로워 반응도 함께 보여 줍니다.",
     "tasks": [
-      "AI로 만든 부분",
-      "직접 다듬은 부분",
-      "최종 결과물"
+      "디자인 캔버스에서 문구·색상 즉시 수정 가능, PNG로 내보내 바로 업로드 가능"
     ],
     "result": "",
     "tools": "사용한 AI 도구 이름",
     "timeSaved": "기존 방식 대비 줄어든 작업 시간",
     "refined": "사람이 직접 고친 부분",
     "link": "",
-    "images": [],
+    "images": [
+      "images/ai-02-mxxcm7ta.jpg",
+      "images/ai-02-mxxcmc77.jpg",
+      "images/ai-02-mxxcmg5m.jpg"
+    ],
     "visible": true
   },
   {
