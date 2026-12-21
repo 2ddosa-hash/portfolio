@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 21. 오후 11:41:11
+// 마지막 저장: 2026. 12. 21. 오후 11:52:07
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -488,21 +488,25 @@ const PROJECTS = [
     "category": "ai",
     "type": "상세페이지",
     "title": "AI 활용 상품 상세페이지",
-    "summary": "이미지와 카피를 AI로, 비포·애프터 비교",
+    "summary": "이미지와 카피를 AI로",
     "client": "",
     "role": "",
-    "overview": "실제 또는 가상 상품의 상세페이지. AI로 이미지와 카피를 만든 과정을 비포·애프터로 보여 줍니다.",
+    "overview": "실제 상품의 상세페이지. AI로 모델/상품 이미지와 카피를 만든 과정",
     "tasks": [
-      "AI로 만든 부분",
-      "직접 다듬은 부분",
-      "최종 결과물"
+      "AI로 초안을 생성하고, 메시지 압축·설득 동선 기획·스펙 검수·비율 및 가독성 디렉팅을 더해 완성"
     ],
     "result": "",
     "tools": "사용한 AI 도구 이름",
     "timeSaved": "기존 방식 대비 줄어든 작업 시간",
     "refined": "사람이 직접 고친 부분",
     "link": "",
-    "images": [],
+    "images": [
+      "images/ai-03-mxxe48p7.jpg",
+      "images/ai-03-mxxe4cfr.jpg",
+      "images/ai-03-mxxe4gge.jpg",
+      "images/ai-03-mxxe4ltp.jpg",
+      "images/ai-03-mxxe4q9k.jpg"
+    ],
     "visible": true
   },
   {
