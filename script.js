@@ -37,7 +37,7 @@
       <tbody>${rows.map((r, i) => `<tr><td><span class="n">${i + 1}</span></td><td><b>${esc(r.company)}</b></td><td>${esc(r.period)}</td><td>${esc(r.role)}<br><span class="muted">${lines(r.duties)}</span></td></tr>`).join("")}</tbody></table>`;
   };
   const historyList = c => !(c.history || []).length ? "" : `<div class="history"><h4>진행 프로젝트 <span>${c.history.length}</span></h4><ol>${c.history.map(line => {
-      const [name, when, who] = line.split("|").map(x => x.trim());
+      const [name, when, who] = line.replace(/^[-·•\s]+/, "").split("|").map(x => x.trim()).filter(Boolean);
       return `<li><b>${esc(name)}</b>${when ? `<span>${esc(when)}</span>` : ""}${who ? `<span>${esc(who)}</span>` : ""}</li>`;
     }).join("")}</ol></div>`;
   const card = p => `<button type="button" class="card" data-id="${esc(p.id)}" data-type="${esc(p.type)}">
@@ -75,6 +75,15 @@
   (SITE.sns || []).forEach(s => s.url && /^https:\/\//.test(s.url) && contacts.push([esc(s.name || "SNS"), `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https:\/\//, ""))}</a>`]));
   $("contact-list").innerHTML = contacts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("") || `<div><dt>EMAIL</dt><dd>관리자 페이지에서 이메일을 입력해 주세요</dd></div>`;
   $("footer").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
+
+  // 사진 파일을 못 찾으면 깨진 아이콘 대신 안내 글자
+  document.addEventListener("error", e => {
+    const im = e.target;
+    if (im.tagName !== "IMG" || im.dataset.missing) return;
+    im.dataset.missing = 1;
+    const box = document.createElement("span"); box.className = "missing"; box.textContent = "이미지 파일 없음: " + im.getAttribute("src").replace("images/", "");
+    im.replaceWith(box);
+  }, true);
 
   // 상세 팝업
   const modal = $("modal"), slides = $("slides"), thumbs = $("thumbs");
