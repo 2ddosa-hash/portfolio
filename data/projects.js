@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 21. 오후 8:55:42
+// 마지막 저장: 2026. 12. 21. 오후 9:09:56
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -96,11 +96,11 @@ const PROJECTS = [
     "id": "proposal-01",
     "category": "proposal",
     "type": "",
-    "title": "제안서 프로젝트 1",
-    "summary": "한 줄 요약이 들어갑니다.",
-    "client": "기관·기업 유형",
-    "role": "맡은 역할",
-    "overview": "프로젝트 배경과 목표가 2~3문장 들어갑니다.",
+    "title": "김포시청 환경전광판",
+    "summary": "대기오염 안내전광판 제작 설치",
+    "client": "김포시청",
+    "role": "전광판 신규제작 사업 제안서",
+    "overview": "급변하는 지구 환경에 대하여 민감해진 환경정보를 시민들 및 관광객들에게 제공하여, 환경에 대비하며 안전을 지킬 수 있는 시민 홍보서비스를 제공한다.\n",
     "tasks": [
       "담당 업무 1",
       "담당 업무 2",
@@ -111,7 +111,11 @@ const PROJECTS = [
     "timeSaved": "",
     "refined": "",
     "link": "",
-    "images": [],
+    "images": [
+      "images/proposal-01-01.jpg",
+      "images/proposal-01-02.jpg",
+      "images/proposal-01-03.jpg"
+    ],
     "visible": true
   },
   {
