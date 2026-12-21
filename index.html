@@ -65,19 +65,17 @@
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
   <div class="box">
-    <div class="gal">
-      <div class="stage">
-        <div class="slides" id="slides" tabindex="0" aria-label="프로젝트 이미지"></div>
-        <span class="count" id="count"></span>
-        <div class="nav"><button type="button" id="prev" aria-label="이전 이미지">‹</button><button type="button" id="next" aria-label="다음 이미지">›</button></div>
+    <div class="m-top"><small id="m-cat"></small><button type="button" class="x" id="close" aria-label="닫기">✕</button></div>
+    <h3 id="m-title"></h3>
+    <div class="m-grid">
+      <div class="gal">
+        <div class="stage"><div class="slides" id="slides" tabindex="0" aria-label="프로젝트 이미지"></div></div>
+        <div class="m-ctrl" id="m-ctrl">
+          <span class="count" id="count"></span>
+          <div class="nav"><button type="button" id="prev" aria-label="이전 이미지">←</button><button type="button" id="next" aria-label="다음 이미지">→</button></div>
+        </div>
       </div>
-      <div class="thumbs" id="thumbs"></div>
-    </div>
-    <div class="info">
-      <button type="button" class="x" id="close" aria-label="닫기">✕</button>
-      <small id="m-cat"></small>
-      <h3 id="m-title"></h3>
-      <div id="m-body"></div>
+      <div class="info"><div id="m-body"></div><div class="thumbs" id="thumbs"></div></div>
     </div>
   </div>
 </div>

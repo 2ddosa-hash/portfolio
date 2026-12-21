@@ -79,11 +79,13 @@
   // 상세 팝업
   const modal = $("modal"), slides = $("slides"), thumbs = $("thumbs");
   let n = 0, cur = 0, opener = null;
+  const two = k => String(k).padStart(2, "0");
   const mark = () => { $("count").textContent = `${cur + 1} / ${n}`; [...thumbs.children].forEach((b, k) => b.setAttribute("aria-current", k === cur)); };
   const go = k => { cur = Math.max(0, Math.min(n - 1, k)); slides.children[cur]?.scrollIntoView({block: "nearest", inline: "start"}); mark(); };
   slides.addEventListener("scroll", () => { const k = Math.round(slides.scrollLeft / slides.clientWidth); if (k !== cur) { cur = k; mark(); } });
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${lines(v)}</dd>` : "";
-  const part = (k, v) => v ? `<h4>${k}</h4><p>${lines(v)}</p>` : "";
+  let sec = 0;
+  const part = (k, v) => v ? `<section><h4>${k}</h4><p>${lines(v)}</p></section>` : "";
 
   document.addEventListener("click", e => {
     const el = e.target.closest(".card"); if (!el) return;
@@ -94,14 +96,14 @@
     n = pics.length;
     slides.innerHTML = pics.map((src, k) => src ? `<img src="${esc(src)}" alt="${esc(p.title)} 이미지 ${k + 1}">` : `<div class="ph">이미지 준비 중</div>`).join("");
     thumbs.innerHTML = n > 1 ? pics.map((src, k) => `<button type="button" aria-label="이미지 ${k + 1} 보기">${src ? `<img src="${esc(src)}" alt="">` : k + 1}</button>`).join("") : "";
-    $("prev").parentElement.hidden = $("count").hidden = n < 2;
-    $("m-cat").textContent = `${catNo(i)} ${c?.ko || ""}${p.type ? " · " + p.type : ""}`;
+    $("m-ctrl").hidden = n < 2;
+    $("m-cat").innerHTML = `${esc(c?.ko || "")}${p.type ? " · " + esc(p.type) : ""}`;
     $("m-title").textContent = p.title;
-    const dl = row("클라이언트", p.client) + row("역할", p.role) + row("사용 도구", p.tools) + row("시간 단축", p.timeSaved) + row("직접 다듬은 부분", p.refined);
-    $("m-body").innerHTML = (dl ? `<dl>${dl}</dl>` : "") + part("개요", p.overview) +
-      (p.tasks?.length ? `<h4>${p.category === "ai" ? "작업 과정" : "내가 한 일"}</h4><ul>${p.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
+    sec = 0;
+    $("m-body").innerHTML = part("개요", p.overview) +
+      (p.tasks?.length ? `<section><h4>${p.category === "ai" ? "작업 과정" : "내가 한 일"}</h4><ul>${p.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>` : "") +
       part("결과", p.result) + (p.link && /^https:\/\//.test(p.link) ? `<a class="out" href="${esc(p.link)}" target="_blank" rel="noopener">사이트 보기 ↗</a>` : "");
-    modal.hidden = false; document.body.style.overflow = "hidden";
+    modal.hidden = false; modal.querySelector(".box").scrollTop = 0; document.body.style.overflow = "hidden";
     slides.scrollLeft = 0; mark(); $("close").focus();
   });
   thumbs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...thumbs.children].indexOf(b)); });
