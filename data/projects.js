@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오후 9:06:00
+// 마지막 저장: 2026. 12. 22. 오후 9:21:11
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -226,22 +226,24 @@ const PROJECTS = [
     "id": "kiosk-01",
     "category": "kiosk",
     "type": "",
-    "title": "키오스크 콘텐츠 프로젝트 1",
-    "summary": "한 줄 요약이 들어갑니다.",
+    "title": "로카우스 호텔 키오스크",
+    "summary": "호텔이용안내",
     "client": "기관·기업 유형",
     "role": "맡은 역할",
-    "overview": "프로젝트 배경과 목표가 2~3문장 들어갑니다.",
+    "overview": "호텔이용안내",
     "tasks": [
-      "담당 업무 1",
-      "담당 업무 2",
-      "담당 업무 3"
+      "기획부터 디자인"
     ],
     "result": "",
     "tools": "",
     "timeSaved": "",
     "refined": "",
     "link": "",
-    "images": [],
+    "images": [
+      "images/kiosk-01-mxyo9t6n.jpg",
+      "images/kiosk-01-mxyo9y0e.jpg",
+      "images/kiosk-01-mxyoa65d.jpg"
+    ],
     "visible": true
   },
   {
@@ -308,7 +310,7 @@ const PROJECTS = [
     "refined": "",
     "link": "",
     "images": [],
-    "visible": true
+    "visible": false
   },
   {
     "id": "kiosk-05",
@@ -330,7 +332,7 @@ const PROJECTS = [
     "refined": "",
     "link": "",
     "images": [],
-    "visible": true
+    "visible": false
   },
   {
     "id": "hospital-01",
@@ -374,7 +376,9 @@ const PROJECTS = [
     "refined": "",
     "link": "",
     "images": [
-      "images/hospital-02-mxynjxqu.jpg"
+      "images/hospital-02-mxynjxqu.jpg",
+      "images/hospital-02-mxynr61u.jpg",
+      "images/hospital-02-mxynr8xm.jpg"
     ],
     "visible": true
   },
@@ -396,7 +400,9 @@ const PROJECTS = [
     "refined": "",
     "link": "",
     "images": [
-      "images/hospital-03-mxynmj28.jpg"
+      "images/hospital-03-mxynmj28.jpg",
+      "images/hospital-03-mxynrkko.jpg",
+      "images/hospital-03-mxynro3v.jpg"
     ],
     "visible": true
   },
