@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오후 6:17:45
+// 마지막 저장: 2026. 12. 22. 오후 7:29:33
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -560,20 +560,27 @@ const PROJECTS = [
     "id": "ai-06",
     "category": "ai",
     "type": "AI 응용",
-    "title": "새 프로젝트",
-    "summary": "ㅎ",
+    "title": "아리 라이프",
+    "summary": "아리 영상과 그림을 AI 콘텐츠",
     "client": "",
     "role": "",
-    "overview": "ㅎ",
+    "overview": "강아지 캐릭터 '아리'의 새해 인사 영상/크리스마스파티\n",
     "tasks": [
-      "ㅎ"
+      "캐릭터 설정: 기본형과 한복 의상의 4방향 시트 제작",
+      "장면 기획: 큰집에서 가족에게 큰절하는 새해 인사",
+      "영상 제작: AI로 4초 분량의 영상 생성"
     ],
-    "result": "ㅎ",
+    "result": "",
     "tools": "",
     "timeSaved": "",
     "refined": "",
-    "link": "",
-    "images": [],
+    "link": "https://2ddosa-hash.github.io/portfolio/",
+    "images": [
+      "images/ai-06-mxyk3str.mp4",
+      "images/ai-06-mxyk3xy5.mp4",
+      "images/ai-06-mxyk40y5.jpg",
+      "images/ai-06-mxyk43ug.jpg"
+    ],
     "visible": true
   }
 ];

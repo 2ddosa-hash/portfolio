@@ -78,7 +78,7 @@ nav a:hover,nav a:focus-visible{color:#fff;outline:none;text-decoration:underlin
 .grid{display:grid;grid-template-columns:1fr;gap:28px 20px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{text-decoration:none;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.card{text-decoration:none;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .card:focus-visible{outline:2px solid var(--sub);outline-offset:6px}
 .card .ph{aspect-ratio:4/3;margin-bottom:14px;transition:opacity .2s}
 .card:hover .ph{opacity:.8}
@@ -149,3 +149,6 @@ footer{font-size:13px;color:#8f897e;padding:24px 0 40px;border-top:1px solid #2a
 .history li span{font-size:14px;color:var(--muted)}
 .cat.dark .history li span{color:#b9b2a6}
 .missing{display:grid;place-items:center;width:100%;height:100%;padding:8px;font-size:12px;color:#c9a9a0;text-align:center;overflow-wrap:anywhere}
+/* 영상 */
+.ph video,.thumbs video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.slides video{flex:0 0 100%;width:100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:contain;background:#1c1b1a;display:block}

@@ -5,6 +5,14 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const lines = v => esc(v).replace(/\n/g, "<br>");
   const img = (src, alt, lazy = true) => src ? `<img src="${esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""}>` : `<span>${esc(alt)}</span>`;
+  // 영상(mp4, webm)은 소리 없이 자동으로 반복 재생돼요
+  const isVideo = src => /\.(mp4|webm)$/i.test(src || "");
+  const video = (src, alt, extra = "") => `<video src="${esc(src)}" aria-label="${esc(alt)}" muted loop playsinline preload="metadata" ${extra}></video>`;
+  // 화면에 보일 때만 재생하고, 벗어나면 멈추기
+  const watch = new IntersectionObserver(list => list.forEach(({target: v, isIntersecting}) => {
+    if (isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), {threshold: 0.25});
+  const autoplay = root => root.querySelectorAll("video[data-auto]").forEach(v => { v.muted = true; watch.observe(v); });
   const shown = PROJECTS.filter(p => p.visible !== false);
   const catNo = i => String(i + 1).padStart(2, "0");
 
@@ -41,7 +49,7 @@
       return `<li><b>${esc(name)}</b>${when ? `<span>${esc(when)}</span>` : ""}${who ? `<span>${esc(who)}</span>` : ""}</li>`;
     }).join("")}</ol></div>`;
   const card = p => `<button type="button" class="card" data-id="${esc(p.id)}" data-type="${esc(p.type)}">
-      <div class="ph">${img(p.images[0], p.title + " 대표 이미지")}</div>
+      <div class="ph">${isVideo(p.images[0]) ? video(p.images[0], p.title + " 영상", "data-auto") : img(p.images[0], p.title + " 대표 이미지")}</div>
       ${p.type ? `<small>${esc(p.type)}</small>` : ""}
       <h4>${esc(p.title)}</h4>
       <p class="muted">${esc(p.summary)}</p>
@@ -63,6 +71,8 @@
     </section>`;
   }).join("");
 
+  autoplay($("cats"));
+
   document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -79,9 +89,9 @@
   // 사진 파일을 못 찾으면 깨진 아이콘 대신 안내 글자
   document.addEventListener("error", e => {
     const im = e.target;
-    if (im.tagName !== "IMG" || im.dataset.missing) return;
+    if (!["IMG", "VIDEO"].includes(im.tagName) || im.dataset.missing) return;
     im.dataset.missing = 1;
-    const box = document.createElement("span"); box.className = "missing"; box.textContent = "이미지 파일 없음: " + im.getAttribute("src").replace("images/", "");
+    const box = document.createElement("span"); box.className = "missing"; box.textContent = (im.tagName === "VIDEO" ? "영상" : "이미지") + " 파일 없음: " + im.getAttribute("src").replace("images/", "");
     im.replaceWith(box);
   }, true);
 
@@ -103,8 +113,8 @@
     opener = el; cur = 0;
     const pics = p.images.length ? p.images : [""];
     n = pics.length;
-    slides.innerHTML = pics.map((src, k) => src ? `<img src="${esc(src)}" alt="${esc(p.title)} 이미지 ${k + 1}">` : `<div class="ph">이미지 준비 중</div>`).join("");
-    thumbs.innerHTML = n > 1 ? pics.map((src, k) => `<button type="button" aria-label="이미지 ${k + 1} 보기">${src ? `<img src="${esc(src)}" alt="">` : k + 1}</button>`).join("") : "";
+    slides.innerHTML = pics.map((src, k) => isVideo(src) ? video(src, `${p.title} 영상 ${k + 1}`, "controls data-auto") : src ? `<img src="${esc(src)}" alt="${esc(p.title)} 이미지 ${k + 1}">` : `<div class="ph">이미지 준비 중</div>`).join("");
+    thumbs.innerHTML = n > 1 ? pics.map((src, k) => `<button type="button" aria-label="이미지 ${k + 1} 보기">${isVideo(src) ? video(src, "") : src ? `<img src="${esc(src)}" alt="">` : k + 1}</button>`).join("") : "";
     $("m-ctrl").hidden = n < 2;
     $("m-cat").innerHTML = `${esc(c?.ko || "")}${p.type ? " · " + esc(p.type) : ""}`;
     $("m-title").textContent = p.title;
@@ -113,12 +123,12 @@
       (p.tasks?.length ? `<section><h4>${p.category === "ai" ? "작업 과정" : "내가 한 일"}</h4><ul>${p.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>` : "") +
       part("결과", p.result) + (p.link && /^https:\/\//.test(p.link) ? `<a class="out" href="${esc(p.link)}" target="_blank" rel="noopener">사이트 보기 ↗</a>` : "");
     modal.hidden = false; modal.querySelector(".box").scrollTop = 0; document.body.style.overflow = "hidden";
-    slides.scrollLeft = 0; mark(); $("close").focus();
+    slides.scrollLeft = 0; mark(); autoplay(slides); $("close").focus();
   });
   thumbs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...thumbs.children].indexOf(b)); });
   $("prev").addEventListener("click", () => go(cur - 1));
   $("next").addEventListener("click", () => go(cur + 1));
-  const close = () => { modal.hidden = true; document.body.style.overflow = ""; opener?.focus(); };
+  const close = () => { slides.querySelectorAll("video").forEach(v => { watch.unobserve(v); v.pause(); }); modal.hidden = true; document.body.style.overflow = ""; opener?.focus(); };
   $("close").addEventListener("click", close);
   modal.addEventListener("click", e => { if (e.target === modal) close(); });
   document.addEventListener("keydown", e => {
