@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오전 12:05:31
+// 마지막 저장: 2026. 12. 22. 오후 5:23:41
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -513,22 +513,24 @@ const PROJECTS = [
     "id": "ai-04",
     "category": "ai",
     "type": "웹사이트",
-    "title": "AI로 만든 랜딩페이지",
-    "summary": "병원·카페 소개 사이트 또는 이 포트폴리오",
+    "title": "포근오븐 베이커리 쇼핑몰",
+    "summary": "빵을 고르고 케이크를 예약하는 온라인 베이커리 쇼핑몰 디자인",
     "client": "",
     "role": "",
-    "overview": "AI로 만든 소개용 랜딩페이지. 병원이나 카페 소개 사이트, 또는 지금 이 포트폴리오 사이트를 사례로 씁니다.",
+    "overview": "가상의 베이커리 '포근오븐'의 온라인 쇼핑몰입니다. 빵은 택배로, 케이크는 원하는 날짜에 매장에서 받도록 주문 흐름을 나눴습니다. PC와 휴대폰에서 상품 찾기부터 주문서까지 직접 눌러 볼 수 있습니다",
     "tasks": [
-      "AI로 만든 부분",
-      "직접 다듬은 부분",
-      "최종 결과물"
+      "레퍼런스 선정, 전체 레이아웃과 색상 결정, 배너 구성과 크기, 상품 박스와 버튼 스타일, 사진 보정 방향을 단계마다 확인하며 수정"
     ],
     "result": "",
     "tools": "사용한 AI 도구 이름",
     "timeSaved": "기존 방식 대비 줄어든 작업 시간",
     "refined": "사람이 직접 고친 부분",
-    "link": "",
-    "images": [],
+    "link": "https://2ddosa-hash.github.io/portfolio/pogeun-oven/",
+    "images": [
+      "images/ai-04-mxyfshzq.jpg",
+      "images/ai-04-mxyfsl1e.jpg",
+      "images/ai-04-mxyfso2g.jpg"
+    ],
     "visible": true
   },
   {
@@ -551,32 +553,6 @@ const PROJECTS = [
     "refined": "사람이 직접 고친 부분",
     "link": "",
     "images": [],
-    "visible": true
-  },
-  {
-    "id": "ai-06",
-    "category": "ai",
-    "type": "웹사이트",
-    "title": "포근오븐 베이커리 쇼핑몰",
-    "summary": "빵과 케이크를 고르고 예약하는 쇼핑몰 디자인 시안",
-    "client": "가상 브랜드 (포트폴리오용 시안)",
-    "role": "",
-    "overview": "가상의 베이커리 '포근오븐'의 온라인 쇼핑몰. 빵은 택배로, 케이크는 날짜를 골라 매장에서 받는 흐름을 PC와 휴대폰 화면으로 만들었습니다. 실제 주문과 결제는 되지 않습니다.",
-    "tasks": [
-      "더탑베이커리 등 기존 쇼핑몰의 구성을 살펴보고 메뉴와 화면 구조를 정리",
-      "로고와 상품 이미지를 바탕으로 색상, 배너, 상품 진열을 여러 차례 수정하며 방향 결정",
-      "상품 18개의 상세페이지와 공지사항, Q&A, 리뷰, 장바구니 화면까지 구성"
-    ],
-    "result": "",
-    "tools": "Claude",
-    "timeSaved": "",
-    "refined": "",
-    "link": "https://2ddosa-hash.github.io/portfolio/pogeun-oven/",
-    "images": [
-      "images/ai-06-pogeun-01.jpg",
-      "images/ai-06-pogeun-02.jpg",
-      "images/ai-06-pogeun-03.jpg"
-    ],
     "visible": true
   }
 ];
