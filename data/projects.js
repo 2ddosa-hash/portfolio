@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오후 9:02:43
+// 마지막 저장: 2026. 12. 22. 오후 9:04:56
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -60,7 +60,12 @@ const CATEGORIES = [
     "ko": "병원 콘텐츠",
     "desc": "대기실 영상, 안내물, 홍보물 등 병원 환경에 맞춘 콘텐츠.",
     "career": true,
-    "types": []
+    "types": [],
+    "history": [
+      "- 시화병원",
+      "- 의정부을지대병원",
+      "- 은평카톨릭성모병원"
+    ]
   }
 ];
 
@@ -345,9 +350,7 @@ const PROJECTS = [
     "refined": "",
     "link": "",
     "images": [
-      "images/hospital-01-mxyna3t6.jpg",
-      "images/hospital-01-mxyna9ey.jpg",
-      "images/hospital-01-mxynacz0.jpg"
+      "images/hospital-01-mxynn9ry.jpg"
     ],
     "visible": true
   },
