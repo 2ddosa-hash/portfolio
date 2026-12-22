@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오후 5:23:41
+// 마지막 저장: 2026. 12. 22. 오후 5:55:35
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -537,20 +537,41 @@ const PROJECTS = [
     "id": "ai-05",
     "category": "ai",
     "type": "AI 응용",
-    "title": "AI로 다시 만든 키오스크·제안서",
-    "summary": "기존 경력 작업에 AI 활용을 더한 사례",
+    "title": "회사소개서 / PPT 디자인",
+    "summary": "기존 소개서 제작, 리디자인 방향 설정과 검토",
     "client": "",
     "role": "",
-    "overview": "예전에 만든 키오스크 화면이나 제안서 표지를 AI로 다시 만든 작업. 기존 경력에 AI 활용 능력을 더한 모습을 보여 줍니다.",
+    "overview": "글로 빽빽하던 14쪽 회사소개서를 인포그래픽 중심의 23쪽으로 다시 디자인",
     "tasks": [
-      "AI로 만든 부분",
-      "직접 다듬은 부분",
-      "최종 결과물"
+      "AI를 활용해 그림으로 먼저 이해되는 소개서 리디자인"
     ],
     "result": "",
     "tools": "사용한 AI 도구 이름",
     "timeSaved": "기존 방식 대비 줄어든 작업 시간",
     "refined": "사람이 직접 고친 부분",
+    "link": "",
+    "images": [
+      "images/ai-05-mxygs09w.jpg",
+      "images/ai-05-mxygs4dv.jpg"
+    ],
+    "visible": true
+  },
+  {
+    "id": "ai-06",
+    "category": "ai",
+    "type": "AI 응용",
+    "title": "새 프로젝트",
+    "summary": "ㅎ",
+    "client": "",
+    "role": "",
+    "overview": "ㅎ",
+    "tasks": [
+      "ㅎ"
+    ],
+    "result": "ㅎ",
+    "tools": "",
+    "timeSaved": "",
+    "refined": "",
     "link": "",
     "images": [],
     "visible": true
