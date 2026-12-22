@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오후 9:00:44
+// 마지막 저장: 2026. 12. 22. 오후 9:02:43
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -377,22 +377,22 @@ const PROJECTS = [
     "id": "hospital-03",
     "category": "hospital",
     "type": "",
-    "title": "병원 콘텐츠 프로젝트 3",
-    "summary": "한 줄 요약이 들어갑니다.",
+    "title": "은평카톨릭성모병원",
+    "summary": "외래/검사실/응급실/홍보",
     "client": "기관·기업 유형",
     "role": "맡은 역할",
-    "overview": "프로젝트 배경과 목표가 2~3문장 들어갑니다.",
+    "overview": "외래/검사실/응급실/홍보",
     "tasks": [
-      "담당 업무 1",
-      "담당 업무 2",
-      "담당 업무 3"
+      "기획부터 디자인전체"
     ],
     "result": "",
     "tools": "",
     "timeSaved": "",
     "refined": "",
     "link": "",
-    "images": [],
+    "images": [
+      "images/hospital-03-mxynmj28.jpg"
+    ],
     "visible": true
   },
   {
