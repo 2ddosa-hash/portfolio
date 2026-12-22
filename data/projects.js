@@ -552,5 +552,31 @@ const PROJECTS = [
     "link": "",
     "images": [],
     "visible": true
+  },
+  {
+    "id": "ai-06",
+    "category": "ai",
+    "type": "웹사이트",
+    "title": "포근오븐 베이커리 쇼핑몰",
+    "summary": "빵과 케이크를 고르고 예약하는 쇼핑몰 디자인 시안",
+    "client": "가상 브랜드 (포트폴리오용 시안)",
+    "role": "",
+    "overview": "가상의 베이커리 '포근오븐'의 온라인 쇼핑몰. 빵은 택배로, 케이크는 날짜를 골라 매장에서 받는 흐름을 PC와 휴대폰 화면으로 만들었습니다. 실제 주문과 결제는 되지 않습니다.",
+    "tasks": [
+      "더탑베이커리 등 기존 쇼핑몰의 구성을 살펴보고 메뉴와 화면 구조를 정리",
+      "로고와 상품 이미지를 바탕으로 색상, 배너, 상품 진열을 여러 차례 수정하며 방향 결정",
+      "상품 18개의 상세페이지와 공지사항, Q&A, 리뷰, 장바구니 화면까지 구성"
+    ],
+    "result": "",
+    "tools": "Claude",
+    "timeSaved": "",
+    "refined": "",
+    "link": "https://2ddosa-hash.github.io/portfolio/pogeun-oven/",
+    "images": [
+      "images/ai-06-pogeun-01.jpg",
+      "images/ai-06-pogeun-02.jpg",
+      "images/ai-06-pogeun-03.jpg"
+    ],
+    "visible": true
   }
 ];

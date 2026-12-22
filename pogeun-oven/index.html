@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>포근오븐 쇼핑몰</title>
+<meta name="claude:search" content="포근오븐(POGEUN OVEN) 베이커리 온라인 쇼핑몰 시안. 상품 목록과 상품 18개의 상세페이지, 공지사항, 필독 주의사항, Q&A, 리뷰 페이지가 있습니다. 왼쪽 사이드바에서 분류, 가격, 태그로 빵과 케이크를 찾고, 장바구니에 담아 주문서까지 작성해 보는 데모 스토어입니다. 흰 바탕에 나눔바른고딕 글자와 금빛 포인트, 검은 푸터로 구성했고 맨 위에는 크리스마스와 새해 인사를 포함한 배너 5장이 자동으로 넘어갑니다. bakery shop, e-commerce mockup, portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/logo-mark.png">
+<style>
+@font-face{font-family:"Nanum Barun Gothic";src:url(font/NanumBarunGothic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nanum Barun Gothic";src:url(font/NanumBarunGothicBold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--page:#fff;--tile:#fdfaf2;--ground:#f4ece3;--ink:#2a2622;--soft:#6d665e;--line:#ebe5da;--edge:#cfc4b2;--brown:#874a1f;--crust:#874a1f;--char:#874a1f;--gold:#c6a56b;--deep:#8f6b2c;--head:#1c1917;--serif:"Nanum Barun Gothic","나눔바른고딕",NanumBarunGothic,"Nanum Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--page);color:var(--ink);font:10pt/1.65 "Nanum Barun Gothic","나눔바른고딕",NanumBarunGothic,"Nanum Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.4;margin:0;letter-spacing:-.03em;color:var(--head)}h2{font-size:15pt}
+p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:3px;background:var(--brown);color:#fff;font-weight:700;transition:background .2s}.btn:hover{background:#6b3814}
+.field{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--edge);border-radius:0;background:#fff}
+.sample{font-size:10pt;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(pointer:coarse){input,select,textarea{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:88px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}.brand img:first-child{width:56px}.brand img:last-child{width:118px}
+nav{display:flex;gap:clamp(18px,2.8vw,38px);margin-left:auto;font:700 10pt var(--serif);letter-spacing:-.02em}nav a{padding:12px 0}nav a[aria-current],nav a:hover{color:var(--deep)}
+.tools{display:flex;margin-left:14px}.tools button{position:relative;width:44px;height:44px;display:grid;place-items:center}
+.tools svg,.like svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tools b{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--head);font-size:11px;line-height:19px;text-align:center}.tools b:empty{display:none}
+@media(max-width:860px){header .wrap{flex-wrap:wrap;gap:0;padding-top:8px;min-height:0}.tools{margin-left:auto}nav{order:3;width:100%;margin:0;justify-content:space-between;gap:10px;font-size:10pt}.brand img:first-child{width:48px}.brand img:last-child{width:104px}}
+</style>
+<header><div class="wrap">
+<a class="brand" href="#top" aria-label="포근오븐 처음으로"><img src="img/logo-mark.png" alt=""><img src="img/logo-word.png" alt="포근오븐 POGEUN OVEN"></a>
+<nav aria-label="주 메뉴"><a href="#shop" data-go="all">상품</a><a href="#shop" data-go="cake">케이크 예약</a><a href="#group">단체·선물</a><a href="#guide">이용안내</a><a href="#notice">공지사항</a><a href="#review">리뷰</a></nav>
+<div class="tools"><button id="b-search" aria-label="상품 검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button id="b-like" aria-label="찜한 상품 보기"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20Z"/></svg><b id="n-like"></b></button><button id="b-cart" aria-label="장바구니 열기"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8"/></svg><b id="n-cart"></b></button></div>
+</div></header>
+
+<style>
+.roll{position:relative;padding-top:24px}
+.track{width:min(1200px,100% - 40px);margin-inline:auto;display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.ban{display:block;flex:none;width:100%;aspect-ratio:3/1;max-height:600px;scroll-snap-align:start}.ban img{width:100%;height:100%;object-fit:cover}.ban:focus-visible{outline-offset:-5px}
+.ctl{position:absolute;right:20px;bottom:18px;display:flex;align-items:center;background:#fffffff0;border-radius:3px}.ctl span{padding:0 6px 0 16px;font-size:10pt;font-variant-numeric:tabular-nums}.ctl button{width:44px;height:44px;display:grid;place-items:center}.ctl button:hover{color:var(--deep)}.ctl svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:701px){.track{gap:10px}.ban{width:calc((100% - 20px)/3)}.ctl{position:static;justify-content:center;background:none;padding-top:6px}.ctl span{padding-left:12px}.ctl button{width:34px;height:34px}.ctl svg{width:15px}}
+@media(max-width:700px){.ctl{position:static;justify-content:center;background:#fff}}
+</style>
+<main id="top"><div id="home"><h1 class="sr">포근오븐, 오븐에서 막 꺼낸 포근한 빵</h1>
+<section class="roll" id="roll" aria-roledescription="캐러셀" aria-label="기획전 배너"><div class="track" id="track"></div>
+<div class="ctl" id="ctl"><span id="r-n">1 / 5</span><button id="r-prev" aria-label="이전 배너"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button><button id="r-play" aria-label="자동 넘김 정지"></button><button id="r-next" aria-label="다음 배너"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button></div></section>
+
+<style>
+#shop{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 34px;padding-block:clamp(20px,2.4vw,32px) clamp(28px,3.4vw,44px)}
+.main{grid-column:2;grid-row:1/3}
+aside h2{font-size:10pt;padding-bottom:10px;border-bottom:3px solid #f5f1e8;margin:34px 0 8px}
+.find{position:relative}.find input{padding-right:46px}.find svg{position:absolute;right:14px;top:13px;width:20px;fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+#chips button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;border-bottom:1px solid var(--line);text-align:left}#chips i{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}#chips button:hover,#chips [aria-pressed=true]{color:var(--deep)}#chips [aria-pressed=true]{font-weight:700}
+.rng{position:relative;height:44px;--a:0%;--b:100%}.rng::before{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:linear-gradient(90deg,var(--line) var(--a),var(--gold) var(--a) var(--b),var(--line) var(--b))}
+.rng input{position:absolute;inset:0;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;pointer-events:none}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:20px;height:20px;border:3px solid var(--gold);border-radius:50%;background:#fff;cursor:grab}.rng input::-moz-range-thumb{pointer-events:auto;width:14px;height:14px;border:3px solid var(--gold);border-radius:50%;background:#fff;cursor:grab}
+#top5 a{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:8px 0}#top5 img{width:68px;height:68px;border-radius:50%;border:1px solid #e6d6b6;object-fit:cover;flex:none}#top5 b{display:block;font-size:10pt;line-height:1.4}#top5 a:hover b{color:var(--deep)}
+em{font:700 10pt var(--serif);color:var(--deep)}
+#tags{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}#tags button{min-height:38px;padding:0 14px;background:#f8f4ec;font-size:10pt}#tags button:hover,#tags [aria-pressed=true]{background:var(--gold);color:var(--head)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:46px;margin-bottom:24px}.bar p{font-weight:700;margin-right:auto}.bar label{font-weight:700;font-size:10pt}.bar select{width:auto}
+.bar .v{width:46px;height:46px;border:1px solid var(--edge);display:grid;place-items:center}.bar .v svg{width:18px;fill:currentColor}.v[aria-pressed=true]{background:var(--gold);border-color:var(--gold)!important}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.card{position:relative;display:flex;flex-direction:column;border:1px solid #c4a486;text-align:center;transition:border-color .2s}.card:hover{border-color:var(--brown)}
+.pic{display:block;width:100%;padding:26px 0 20px;background:#fff;isolation:isolate;overflow:hidden}.pic img{width:72%;margin:auto;aspect-ratio:1/.8;object-fit:cover;mix-blend-mode:multiply;filter:brightness(1.125);transition:transform .35s}.pic:hover img{transform:scale(1.05)}
+.cap{border-top:1px solid #c4a486;padding:15px 10px 18px;flex:1;display:flex;flex-direction:column}.card h3{font-size:10pt}.card h3 a:hover{color:var(--deep)}.desc{display:none;color:var(--soft);font-size:10pt}
+.buy{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:auto;padding-top:7px}.buy strong{font:700 10pt var(--serif);color:var(--deep)}
+.add{position:relative;min-height:28px;padding:0 11px;border-radius:3px;background:var(--brown);color:#fff;font-size:10pt;font-weight:700;line-height:1;flex:none;transition:background .2s}.add::after{content:"";position:absolute;inset:-8px -4px}.add:hover{background:#6b3814}
+.like{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;z-index:1;color:var(--soft)}.like[aria-pressed=true] svg{fill:#b8392c;stroke:#b8392c}
+.list{grid-template-columns:minmax(0,1fr);gap:16px}.list .card{flex-direction:row;text-align:left}.list .pic{width:34%;max-width:230px;padding:14px 0;flex:none}.list .cap{border-top:0;border-left:1px solid #c4a486;justify-content:center;padding:16px 52px 16px 24px}.list .desc{display:block;margin:4px 0}.list .buy{justify-content:flex-start;margin:0}
+.none{grid-column:1/-1;text-align:center;padding:60px 16px;background:var(--tile)}.none .btn{margin-top:16px}
+@media(max-width:1000px){.grid:not(.list){grid-template-columns:repeat(2,minmax(0,1fr))}#shop{grid-template-columns:220px minmax(0,1fr);column-gap:24px}}
+@media(max-width:760px){#shop{display:block;padding-top:14px}aside h2{margin-top:24px}#chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{width:auto;gap:8px;padding:0 13px;border:1px solid var(--line)}#chips [aria-pressed=true]{border-color:var(--gold);background:var(--tile)}.main{margin-top:26px}.bar p{width:100%}.bar select{flex:1}.grid:not(.list){gap:12px}.card h3{font-size:10pt}.buy{gap:7px}.buy strong{font-size:10pt}.cap{padding-inline:4px}.list .cap{padding:14px 40px 14px 14px}}
+</style>
+<section id="shop" class="wrap" aria-label="상품">
+<aside><div class="find"><label class="sr" for="q">상품 검색</label><input class="field" id="q" type="search" placeholder="상품 검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div>
+<h2>카테고리</h2><div id="chips" role="group" aria-label="상품 분류"></div>
+<h2>가격대</h2><div class="rng" id="rng"><input type="range" id="p-min" min="0" max="45000" step="1000" value="0" aria-label="최저 가격"><input type="range" id="p-max" min="0" max="45000" step="1000" value="45000" aria-label="최고 가격"></div><p id="p-out" style="font-size:10pt"></p></aside>
+<div class="main"><div class="bar"><p id="count" aria-live="polite"></p><label for="sort">정렬</label><select class="field" id="sort"><option value="0">추천순</option><option value="1">낮은 가격순</option><option value="2">높은 가격순</option></select><button class="v" id="v-list" aria-label="목록으로 보기"><svg viewBox="0 0 18 18"><path d="M0 2h4v3H0zM6 2h12v3H6zM0 7.5h4v3H0zM6 7.5h12v3H6zM0 13h4v3H0zM6 13h12v3H6z"/></svg></button><button class="v" id="v-grid" aria-label="바둑판으로 보기"><svg viewBox="0 0 18 18"><path d="M0 0h5v5H0zM6.5 0h5v5h-5zM13 0h5v5h-5zM0 6.5h5v5H0zM6.5 6.5h5v5h-5zM13 6.5h5v5h-5zM0 13h5v5H0zM6.5 13h5v5h-5zM13 13h5v5h-5z"/></svg></button></div>
+<div class="grid" id="grid"></div><p class="sample" style="margin-top:20px">가격과 중량, 배송 조건은 시안용 예시입니다.</p></div>
+<aside><h2>추천 상품</h2><ul id="top5"></ul><h2>태그</h2><div id="tags" role="group" aria-label="태그"></div></aside>
+</section>
+
+<style>
+.ads{background:#000;padding-block:clamp(24px,4vw,52px)}.last{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.last img{width:100%;height:auto;border:1px solid #c4a486}
+@media(max-width:700px){.last{gap:10px}}
+</style>
+<section class="ads" aria-label="하단 광고"><div class="last wrap"><img src="img/ad-cake.jpg" width="736" height="930" loading="lazy" alt="딸기 쇼트케이크 광고"><img src="img/ad-cookie.jpg" width="736" height="930" loading="lazy" alt="초콜릿 칩 쿠키 광고"><img src="img/ad-croissant.jpg" width="736" height="930" loading="lazy" alt="갓 구운 크루아상 광고"></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(22px,5vw,70px)}.two>div:first-child p{margin-top:12px;color:var(--soft);max-width:27em}
+#group{background:#faf6ed;padding-block:clamp(44px,5vw,68px)}#guide{padding-block:clamp(44px,5vw,68px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}form label{font-size:10pt;font-weight:700;display:grid;gap:5px;align-content:start}form .full{grid-column:1/-1}
+.msg{min-height:26px;color:var(--brown);font-weight:700}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-size:10pt;font-weight:700}details:first-child summary{padding-top:0}details p{padding:0 0 18px;color:var(--soft);max-width:38em}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){#gform,#oform{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="group"><div class="wrap two"><div><h2>단체 주문과 선물</h2><p>인원과 예산, 필요한 날짜를 남기면 어울리는 빵과 디저트 구성을 제안하는 문의 양식이에요.</p></div><form id="gform"><label for="g-name">이름 또는 회사명<input class="field" id="g-name" required autocomplete="organization"></label><label for="g-tel">연락처<input class="field" id="g-tel" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></label>
+<label for="g-date">필요한 날짜<input class="field" id="g-date" type="date" required></label><label for="g-num">인원<input class="field" id="g-num" type="number" min="10" value="30" required></label>
+<label class="full" for="g-memo">용도와 예산<textarea class="field" id="g-memo" rows="3" placeholder="예: 회사 워크숍 간식, 1인당 5,000원"></textarea></label>
+<div class="full"><button class="btn">문의 남기기</button><p class="msg" id="g-msg" role="status"></p></div></form></div></section>
+<section id="guide" class="wrap two"><div><h2>이용안내</h2><p>배송과 픽업, 보관 방법을 주문 전에 확인해 주세요.</p></div><div><details open><summary>언제 도착하나요?</summary><p>평일 오후 2시 전에 주문한 빵과 페이스트리는 당일 발송하고, 보통 다음 날 도착해요. 이후 주문은 다음 영업일에 보내요.</p></details>
+<details><summary>배송비는 얼마인가요?</summary><p>택배 상품은 3,000원이고, 택배 상품 합계가 3만 원 이상이면 무료예요. 케이크와 미니 디저트는 매장 픽업이라 배송비가 없어요.</p></details>
+<details><summary>케이크는 언제까지 예약하나요?</summary><p>픽업 이틀 전까지 예약해 주세요. 상품 화면에서 날짜를 고를 수 있어요.</p></details>
+<details><summary>어떻게 보관하나요?</summary><p>빵은 받은 날 드시는 것이 가장 맛있어요. 남은 빵은 밀봉해 냉동하고, 케이크는 냉장 보관해 주세요.</p></details>
+<details><summary>교환이나 환불이 되나요?</summary><p>파손되거나 잘못 온 상품은 받은 날 사진과 함께 알려 주시면 다시 보내거나 환불해 드려요.</p></details></div></section>
+</div>
+
+<style>
+#sub{padding-block:clamp(28px,4vw,52px) clamp(44px,6vw,80px)}#sub h1{font-size:18pt;text-align:center}#sub h1:focus{outline:none}
+.tabs{display:flex;justify-content:center;gap:0;margin:22px 0 30px;border-bottom:1px solid #c4a486}.tabs a{padding:13px clamp(12px,3vw,30px);font-weight:700;color:var(--soft);white-space:nowrap}.tabs a[aria-current]{color:var(--brown);box-shadow:inset 0 -3px var(--brown)}
+.board details{border-bottom:1px solid #dcc9b3}.board details:first-of-type{border-top:2px solid var(--brown)}.board details:first-child summary,.board summary{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;padding:15px 8px;list-style:none;font-size:10pt}.board summary::-webkit-details-marker{display:none}.board summary:hover{color:var(--deep)}
+.board time,.board .st{font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}.board details p{padding:4px 8px 20px 90px;color:var(--ink);max-width:58em;white-space:pre-line}
+.tag{justify-self:start;padding:3px 9px;border:1px solid #c4a486;border-radius:3px;font-weight:400;white-space:nowrap}.tag.on{background:var(--brown);border-color:var(--brown);color:#fff}
+.must{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.must section{border:1px solid #c4a486;padding:22px 24px}.must h2{font-size:12pt;margin-bottom:8px}.must li{padding:4px 0 4px 14px;position:relative}.must li::before{content:"";position:absolute;left:0;top:13px;width:5px;height:5px;background:var(--brown)}.must .warn{grid-column:1/-1;background:#fbf3e8}
+.write{max-width:760px;margin:44px auto 0;padding:26px;background:#faf6ed}.write h2{margin-bottom:16px}.write form{display:grid}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.rev{border:1px solid #c4a486;display:flex;flex-direction:column}.rev>img{width:100%;aspect-ratio:1/.7;object-fit:cover;border-bottom:1px solid #c4a486;background:#fff}.rev div{padding:16px 18px 18px}.rev h2{font-size:10pt}.rev p{margin:8px 0 0;overflow-wrap:anywhere}.rev .meta{color:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stars{display:inline-flex;gap:1px}.stars svg{width:18px;fill:#ddd3c6}.stars .f{fill:#c08a2c}
+.rate{display:flex;border:0;padding:0;margin:0;direction:ltr}.rate legend{font-weight:700;padding:0 0 3px}.rate label{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}.rate input{position:absolute;opacity:0;width:1px;height:1px}.rate svg{width:28px;fill:#c08a2c}.rate label:has(~ label input:checked) svg{fill:#c08a2c}.rate input:checked~svg{fill:#c08a2c}.rate label:has(input:checked)~label svg{fill:#ddd3c6}.rate label:has(input:focus-visible){outline:2px solid var(--deep)}
+.sumline{text-align:center;margin-bottom:26px;color:var(--soft)}
+@media(max-width:900px){.revs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:700px){.tabs{justify-content:flex-start;overflow-x:auto}.tabs a{flex:1;text-align:center;padding-inline:8px}.must{grid-template-columns:minmax(0,1fr)}.board summary,.board details:first-child summary{grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding-inline:2px}.board time,.board .st{grid-column:2;font-size:12px}.board details p{padding:2px 2px 18px}.write{padding:20px 16px}}
+@media(max-width:480px){.revs{grid-template-columns:minmax(0,1fr)}.write form{grid-template-columns:minmax(0,1fr)}nav{gap:8px!important}}
+</style>
+<div id="sub" class="wrap" hidden><h1 id="sub-t" tabindex="-1"></h1>
+<nav class="tabs" style="font:inherit;margin:22px 0 30px;gap:0" aria-label="고객 안내 메뉴"><a href="#notice">공지사항</a><a href="#must-read">필독 주의사항</a><a href="#qna">Q&amp;A</a><a href="#review">리뷰</a></nav>
+<div data-view="notice" hidden><div class="board" id="notices"></div><p class="sample" style="margin-top:14px">공지 내용과 날짜는 시안용 예시입니다.</p></div>
+<div data-view="must-read" class="must" hidden>
+<section class="warn"><h2>알레르기가 있다면 꼭 확인해 주세요</h2><ul><li>대부분의 상품에 밀, 우유, 달걀이 들어 있고 일부 상품에는 대두, 아몬드, 피스타치오가 들어 있어요.</li><li>한 주방에서 함께 만들기 때문에 표시되지 않은 견과류나 유제품이 섞일 수 있어요. 알레르기가 심한 분은 드시지 않는 것이 안전해요.</li><li>상품마다 상세 화면에서 알레르기 표시를 볼 수 있어요. 지금 표시는 시안용 예시입니다.</li></ul></section>
+<section><h2>케이크 픽업</h2><ul><li>픽업 이틀 전까지 예약해 주세요.</li><li>케이크와 미니 디저트는 매장 픽업만 가능해요.</li><li>이동할 때 상자를 평평하게 두고, 받은 뒤 바로 냉장 보관해 주세요.</li></ul></section>
+<section><h2>빵 배송</h2><ul><li>평일 오후 2시 이후 주문은 다음 영업일에 보내요.</li><li>택배비는 3,000원이고, 택배 상품 합계가 3만 원 이상이면 무료예요.</li><li>주소를 잘못 적으면 배송이 늦어질 수 있어요.</li></ul></section>
+<section><h2>보관과 섭취</h2><ul><li>빵은 받은 날 드시는 것이 가장 맛있어요.</li><li>남은 빵은 밀봉해 냉동하고, 크림이 든 상품은 꼭 냉장 보관해 주세요.</li><li>냄새나 모양이 평소와 다르면 드시지 마세요.</li></ul></section>
+<section><h2>취소와 환불</h2><ul><li>만들기 시작한 상품은 취소가 어려워요. 바꿀 내용이 있으면 빨리 알려 주세요.</li><li>파손되거나 잘못 온 상품은 받은 날 사진과 함께 알려 주시면 다시 보내거나 환불해 드려요.</li></ul></section></div>
+<div data-view="qna" hidden><div class="board" id="qnas"></div>
+<div class="write"><h2>질문 남기기</h2><form id="qform"><label for="q-kind">분류<select class="field" id="q-kind"><option>상품</option><option>배송</option><option>픽업</option><option>단체 주문</option></select></label><label for="q-name">이름<input class="field" id="q-name" required maxlength="20" autocomplete="name"></label><label class="full" for="q-title">제목<input class="field" id="q-title" required maxlength="60"></label><label class="full" for="q-body">질문 내용<textarea class="field" id="q-body" rows="4" required maxlength="500"></textarea></label><div class="full"><button class="btn">질문 등록</button><p class="msg" id="q-msg" role="status"></p><p class="sample">시안이라 질문은 이 브라우저에만 저장되고 전송되지 않아요.</p></div></form></div></div>
+<div data-view="review" hidden><p class="sumline" id="rev-sum"></p><div class="revs" id="revs"></div>
+<div class="write"><h2>리뷰 쓰기</h2><form id="rform"><label for="r-item">구매한 상품<select class="field" id="r-item"></select></label><label for="r-name">이름<input class="field" id="r-name" required maxlength="20" autocomplete="name"></label><fieldset class="rate full"><legend>별점</legend><label><input type="radio" name="rate" id="rate-1" value="1" aria-label="1점"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></label><label><input type="radio" name="rate" id="rate-2" value="2" aria-label="2점"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></label><label><input type="radio" name="rate" id="rate-3" value="3" aria-label="3점"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></label><label><input type="radio" name="rate" id="rate-4" value="4" aria-label="4점"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></label><label><input type="radio" name="rate" id="rate-5" value="5" checked aria-label="5점"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></label></fieldset><label class="full" for="r-body">리뷰 내용<textarea class="field" id="r-body" rows="4" required maxlength="500"></textarea></label><div class="full"><button class="btn">리뷰 등록</button><p class="msg" id="r-msg" role="status"></p><p class="sample">시안이라 리뷰는 이 브라우저에만 저장되고 다른 사람에게 보이지 않아요.</p></div></form></div></div>
+</div>
+
+<style>
+#item{padding-block:clamp(18px,2.4vw,30px) clamp(44px,6vw,80px)}.crumb{color:var(--soft);margin-bottom:18px}.crumb a{text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.buyer{display:grid;grid-template-columns:minmax(0,420px) minmax(0,560px);justify-content:center;gap:clamp(24px,4.5vw,60px);align-items:start}
+.shot{border:1px solid #c4a486;background:#fff;overflow:hidden;aspect-ratio:1/.92;position:relative}.shot{display:grid;place-items:center}.shot img{width:59%;height:59%}.th img{width:100%;height:100%}.shot img,.th img{object-fit:cover;mix-blend-mode:multiply;filter:brightness(1.125)}.shot img{transition:transform .35s}.shot .like{z-index:2}
+.near{transform:scale(1.75) translateY(3%)}.near2{transform:scale(1.75) translate(-11%,-7%)}
+.th{display:flex;gap:10px;margin-top:10px}.th button{width:84px;height:78px;overflow:hidden;border:1px solid var(--line);background:#fff}.th [aria-pressed=true]{border:2px solid var(--brown)}
+.info h1{font-size:18pt}.info h1:focus{outline:none}.info .lead{margin:8px 0 14px;color:var(--soft)}.info .cost{font-size:15pt;font-weight:700;color:var(--brown);padding-bottom:16px;border-bottom:1px solid #c4a486}
+.info dl{display:grid;grid-template-columns:92px 1fr;gap:9px 12px;margin:16px 0}.info .pickd{display:grid;gap:5px;font-weight:700;margin-bottom:16px}
+.info .qty{margin-bottom:16px}.total{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.total b{font-size:15pt;color:var(--brown)}
+.two-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn.ghost{background:#fff;color:var(--brown);border:1px solid var(--brown)}.btn.ghost:hover{background:#fbf3e8}
+.sec{position:sticky;top:88px;z-index:3;display:flex;background:#fff;border-block:1px solid #c4a486;margin:clamp(34px,5vw,60px) 0 0}.sec button{flex:1;min-height:50px;font-weight:700;color:var(--soft)}.sec button:hover{color:var(--brown)}
+.block{padding-top:clamp(34px,4.6vw,56px);scroll-margin-top:0}.block>h2{text-align:center;margin-bottom:20px}
+.story{max-width:900px;margin-inline:auto}.wide{margin-bottom:26px;display:grid;grid-template-columns:2fr 3fr;align-items:center;overflow:hidden}.wide img{width:min(190px,70%);margin:14px auto;aspect-ratio:1/.95;object-fit:cover;mix-blend-mode:multiply;filter:brightness(1.125)}.wide div{padding:26px clamp(20px,4vw,48px)}.wide h2{font-size:17pt}.wide p{margin-top:12px}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #c4a486}.pts li{padding:22px 18px;text-align:center}.pts li+li{border-left:1px solid #dcc9b3}
+.serve{text-align:center;padding:26px 0 0}.serve b{display:block;color:var(--brown);margin-bottom:4px}
+.spec{width:100%;max-width:900px;margin:auto;border-collapse:collapse;border-top:2px solid var(--brown)}.spec th,.spec td{text-align:left;padding:12px 14px;border-bottom:1px solid #dcc9b3;font-weight:400;vertical-align:top}.spec th{width:32%;background:#faf6ed;font-weight:700}
+.ship{max-width:900px;margin:auto}.ship li{padding:6px 0 6px 14px;position:relative}.ship li::before{content:"";position:absolute;left:0;top:15px;width:5px;height:5px;background:var(--brown)}
+.empty{text-align:center;padding:34px 16px;background:#faf6ed}.empty .btn{margin-top:14px}
+.rel{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:860px){.sec{top:98px}.block{scroll-margin-top:20px}.rel{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){.buyer,.wide{grid-template-columns:minmax(0,1fr)}.pts{grid-template-columns:minmax(0,1fr)}.pts li{padding:14px}.pts li+li{border-left:0;border-top:1px solid #dcc9b3}}
+</style>
+<div id="item" class="wrap" hidden></div>
+</main>
+
+<style>
+footer{background:#242424;color:#bdb8b0;font-size:10pt}footer h2{color:#fff;font-size:10pt;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;padding-block:60px 46px}.cols img.lg{width:112px;filter:brightness(0) invert(1);margin-bottom:16px}.cols li{padding:3px 0}.cols li b{color:var(--gold);font-weight:700}.cols a{display:inline-block;padding:4px 0}.cols a:hover{color:var(--gold)}
+#shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#shots img{width:100%;aspect-ratio:1;object-fit:cover}#shots a:hover{opacity:.8}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px 36px;align-items:center;border-top:1px solid #3b3b3b;padding-block:36px}.news h2{margin:0}
+#nform{grid-template-columns:minmax(0,1fr) auto;gap:0}#nform input{background:#1b1b1b;border:1px solid #6a655d;color:#fff;border-right:0}#nform .btn{background:var(--gold);color:var(--head);border-radius:0;padding:0 34px}#nform .btn:hover{background:#dcbf89}#n-msg{color:var(--gold);min-height:0}
+.end{background:#1b1b1b}.end p{padding-block:20px;font-size:10pt}
+@media(max-width:860px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.news{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.cols{grid-template-columns:minmax(0,1fr);padding-top:44px;gap:30px}#nform .btn{padding:0 20px}}
+</style>
+<footer><div class="wrap cols">
+<div><img class="lg" src="img/logo.png" alt="포근오븐"><p>오븐에서 막 꺼낸 포근한 빵과 날짜에 맞춰 준비하는 케이크를 소개합니다.</p></div>
+<div><h2>고객센터</h2><ul><li><b>상담</b> 평일 10:00~17:00 (예시)</li><li><b>전화</b> 등록 예정</li><li><b>이메일</b> 등록 예정</li><li><b>사업자 정보</b> 등록 예정</li></ul></div>
+<div><h2>바로가기</h2><ul><li><a href="#shop" data-go="cake">케이크 예약</a></li><li><a href="#group">단체 주문 문의</a></li><li><a href="#notice">공지사항</a></li><li><a href="#must-read">필독 주의사항</a></li><li><a href="#qna">Q&amp;A</a></li><li><a href="#review">리뷰</a></li></ul></div>
+<div><h2>상품 사진</h2><div id="shots"></div></div></div>
+<div class="wrap news"><div><p>새 빵 소식을 이메일로</p><h2>포근오븐 소식 받기</h2></div><form id="nform"><label class="sr" for="n-mail">이메일</label><input class="field" id="n-mail" type="email" required placeholder="이메일 주소" autocomplete="email"><button class="btn">신청</button><p class="full" id="n-msg" role="status"></p></form></div>
+<div class="end"><p class="wrap">포트폴리오용으로 만든 가상의 쇼핑몰입니다. 실제 주문과 결제는 이루어지지 않습니다.</p></div></footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--page);max-width:none;max-height:none}dialog::backdrop{background:rgba(43,32,28,.5)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;font-size:28px;line-height:1;z-index:2}
+#pd{width:min(920px,100% - 28px);max-height:calc(100dvh - 28px);border-radius:4px;overflow:auto}
+#pd .in{display:grid;grid-template-columns:1fr 1fr}#pd img{width:100%;height:100%;min-height:260px;object-fit:cover}
+#pd .t{padding:46px 34px 32px;display:grid;gap:14px;align-content:center}#pd h2{font-size:15pt}#pd .ph{background:var(--tile)}#pd .ph img{mix-blend-mode:multiply;filter:brightness(1.125)}#pd .t{background:var(--page)}#pd dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 18px;font-size:10pt}dt{color:var(--soft)}dd{margin:0}
+.price{font-size:10pt;font-weight:700}
+.qty{display:inline-flex;align-items:center;border:1px solid #b9a898;border-radius:99px;justify-self:start}.qty button{width:44px;height:44px;font-size:10pt}.qty span{min-width:26px;text-align:center}
+#cd{margin:0 0 0 auto;width:min(440px,100%);height:100dvh}#cd[open]{display:flex;flex-direction:column;animation:slide .25s}@keyframes slide{from{transform:translateX(60px);opacity:0}}
+#cd h2,#od h2{font-size:15pt;padding:20px 24px 14px}#lines{flex:1;overflow:auto;padding:0 24px}
+.ln{display:grid;grid-template-columns:84px 1fr;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}.ln img{border-radius:4px;width:84px;height:84px;object-fit:cover;grid-row:span 2}.ln small{display:block;color:var(--soft);font-size:10pt}
+.ln .r{display:flex;align-items:center;justify-content:space-between;gap:8px}.ln .del{min-height:44px;text-decoration:underline;font-size:10pt}
+.sum{padding:16px 24px 24px;border-top:1px solid var(--line);background:var(--tile)}.sum div{display:flex;justify-content:space-between}.sum .tot{font-size:10pt;font-weight:700;margin:6px 0 14px}.sum .btn{width:100%}
+.free{height:6px;border-radius:3px;background:#dccdbb;overflow:hidden;margin:6px 0 12px;display:block!important}.free i{display:block;height:100%;background:var(--crust)}
+#od{width:min(560px,100% - 28px);max-height:calc(100dvh - 28px);border-radius:4px;overflow:auto}#od form,#od .ok{padding:0 24px 26px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;transition:transform .25s;z-index:9;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:700px){#pd .in{grid-template-columns:minmax(0,1fr)}#pd img{height:260px}#pd .t{padding:22px 20px 24px}}
+</style>
+<dialog id="pd" aria-label="상품 상세"></dialog>
+<dialog id="cd" aria-labelledby="cd-h"><button class="x" data-close aria-label="닫기">×</button><h2 id="cd-h">장바구니</h2><div id="lines"></div><div class="sum" id="sum"></div></dialog>
+<dialog id="od" aria-labelledby="od-h"><button class="x" data-close aria-label="닫기">×</button><h2 id="od-h">주문서</h2>
+<form id="oform"><label for="o-name">받는 분<input class="field" id="o-name" required autocomplete="name"></label><label for="o-tel">연락처<input class="field" id="o-tel" type="tel" required autocomplete="tel"></label>
+<label class="full" for="o-addr" id="addr-l">배송지<input class="field" id="o-addr" autocomplete="street-address"></label><label class="full" for="o-memo">요청사항<input class="field" id="o-memo" placeholder="예: 문 앞에 놓아 주세요"></label>
+<p class="full" id="o-sum" style="font-weight:700"></p><button class="btn full">시안 주문 완료하기</button><p class="full sample" style="margin:0">입력한 내용은 어디에도 전송되지 않고, 결제도 되지 않아요.</p></form>
+<div class="ok" id="ok" hidden><p>주문 완료 화면까지 확인했어요. 시안이라 실제 주문은 접수되지 않습니다.</p><br><button class="btn" data-close>쇼핑 계속하기</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+// 상품 등록: 아래 배열에 한 줄씩 추가하세요. [이미지, 이름, 분류, 가격, 구성, 설명, 알레르기]
+const P=[
+['almond','아몬드 크런치 크루아상','pastry',5200,'150g','버터 결 사이로 고소한 아몬드가 씹혀요','밀, 우유, 달걀, 아몬드'],
+['mooncake','딸기 생크림 케이크','cake',39000,'1호','바닐라 시트와 생크림, 붉은 과일을 층층이','밀, 우유, 달걀'],
+['berry','믹스 베리 퍼프','pastry',5800,'150g','바삭한 퍼프에 산딸기와 블루베리를 가득','밀, 우유, 달걀'],
+['lava','초콜릿 라바 타르트','mini',6500,'200g','진한 초콜릿을 가득 채운 타르트','밀, 우유, 달걀, 대두'],
+['brioche','바닐라 허니 브리오슈','bread',4800,'150g','꿀과 바닐라 향이 은은한 부드러운 빵','밀, 우유, 달걀'],
+['roll','핑크 스노우 롤','mini',6500,'1조각','딸기 시트로 감싼 하얀 크림 롤케이크','밀, 우유, 달걀'],
+['pretzel','캐러멜 프레첼','bread',4200,'130g','쫄깃한 프레첼에 캐러멜을 얇게 입혔어요','밀, 우유, 대두'],
+['truffle','다크 트러플 페이스트리','mini',5900,'140g','다크 초콜릿 크림을 봉긋하게 올렸어요','밀, 우유, 달걀, 대두'],
+['danish','캐러멜 스월 데니쉬','pastry',5500,'150g','겹겹이 접은 반죽에 캐러멜을 더했어요','밀, 우유, 달걀'],
+['rose','로제 딸기 케이크','cake',42000,'1호','분홍빛 딸기 크림과 폭신한 시트','밀, 우유, 달걀'],
+['madeleine','버터 마들렌','bread',3200,'140g','버터 향이 진하고 속은 촉촉해요','밀, 우유, 달걀'],
+['shortcake','딸기 쇼트케이크','mini',6800,'1조각','생딸기 단면이 보이는 한 조각 케이크','밀, 우유, 달걀'],
+['cinnamon','시나몬 롤','pastry',5000,'160g','시나몬 향을 돌돌 말아 구웠어요','밀, 우유, 달걀'],
+['honey','허니 플라워 케이크','cake',41000,'1호','꿀 크림 위에 벌집 모양 장식을 올렸어요','밀, 우유, 달걀'],
+['stick','골든 버터 스틱','bread',4500,'2개입','손에 들고 먹기 좋은 버터 스틱','밀, 우유, 달걀'],
+['puff','초코 크림 퍼프','mini',5500,'1개','초콜릿 크림을 채우고 크런치를 얹었어요','밀, 우유, 달걀, 대두'],
+['raspberry','라즈베리 타르트','pastry',6200,'130g','새콤한 라즈베리가 반짝이는 타르트','밀, 우유, 달걀'],
+['pistachio','피스타치오 비스킷','bread',4800,'140g','피스타치오가 콕콕 박힌 담백한 비스킷','밀, 우유, 달걀, 피스타치오']
+].map(([id,name,cat,price,unit,desc,al],i)=>({id,name,cat,price,unit,desc,al,i}));
+const C={all:'전체',bread:'빵',pastry:'페이스트리',cake:'케이크',mini:'미니 디저트',like:'찜한 상품'};
+const $=i=>document.getElementById(i),won=n=>n.toLocaleString('ko-KR')+'원',by=id=>P.find(p=>p.id===id),pick=p=>p.cat==='cake'||p.cat==='mini';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let cart=load('pg-cart',[]).filter(l=>by(l.id)),likes=load('pg-like',[]),cat='all',cur,qty=1,tt;
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+const pic=id=>`img/${id}${/lava|truffle/.test(id)?'-l':''}.jpg`;
+const heart='<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20Z"/></svg>';
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2000)};
+const LO=0,HI=45000,top5=['mooncake','almond','berry','roll','pretzel'],tags=['크루아상','딸기','초콜릿','버터','캐러멜','베리','허니','피스타치오','케이크'];
+let view=load('pg-view','grid');
+const card=p=>`<article class="card"><button class="like" data-like="${p.id}" aria-pressed="${likes.includes(p.id)}" aria-label="${p.name} 찜하기">${heart}</button><a class="pic" href="#item-${p.id}" tabindex="-1" aria-hidden="true"><img src="${pic(p.id)}" alt="" loading="lazy"></a><div class="cap"><h3><a href="#item-${p.id}">${p.name}</a></h3><p class="desc">${p.desc}</p><div class="buy"><strong>${won(p.price)}</strong><button class="add" ${pick(p)?`data-open="${p.id}">예약하기`:`data-add="${p.id}">담기`}</button></div></div></article>`;
+const reset=()=>{$('q').value='';$('p-min').value=LO;$('p-max').value=HI;price()};
+function price(){const a=+$('p-min').value,b=+$('p-max').value;$('p-out').textContent=`${won(a)} ~ ${won(b)}`;$('rng').style.setProperty('--a',a/HI*100+'%');$('rng').style.setProperty('--b',b/HI*100+'%')}
+function grid(){
+ const q=$('q').value.trim().toLowerCase(),s=+$('sort').value,lo=+$('p-min').value,hi=+$('p-max').value;
+ const inCat=(p,k)=>k==='all'||(k==='like'?likes.includes(p.id):p.cat===k);
+ const L=P.filter(p=>inCat(p,cat)&&p.price>=lo&&p.price<=hi&&(p.name+p.desc+C[p.cat]).toLowerCase().includes(q)).sort((a,b)=>s===1?a.price-b.price:s===2?b.price-a.price:a.i-b.i);
+ $('chips').innerHTML=Object.entries(C).map(([k,v])=>`<button data-cat="${k}" aria-pressed="${k===cat}"><span>${v}</span><i>${P.filter(p=>inCat(p,k)).length}</i></button>`).join('');
+ $('count').textContent=L.length===P.length?`전체 상품 ${P.length}개`:`전체 ${P.length}개 중 ${L.length}개`;$('n-like').textContent=likes.length||'';
+ $('grid').className='grid '+(view==='list'?'list':'');for(const v of['grid','list'])$('v-'+v).setAttribute('aria-pressed',view===v);
+ $('tags').innerHTML=tags.map(t=>`<button data-tag="${t}" aria-pressed="${q===t}">${t}</button>`).join('');
+ $('grid').innerHTML=L.map(card).join('')||`<div class="none"><p>${cat==='like'&&!likes.length?'아직 찜한 상품이 없어요. 상품의 하트를 눌러 모아 보세요.':'조건에 맞는 상품이 없어요. 검색어나 가격 범위를 바꿔 보세요.'}</p><button class="btn" data-go="all">전체 상품 보기</button></div>`;
+}
+$('top5').innerHTML=top5.map(by).map(p=>`<li><a href="#item-${p.id}"><img src="${pic(p.id)}" alt=""><span><b>${p.name}</b><em>${won(p.price)}</em></span></a></li>`).join('');
+$('shots').innerHTML=['brioche','rose','cinnamon','honey','raspberry','puff'].map(by).map(p=>`<a href="#item-${p.id}" aria-label="${p.name} 상세 보기" style="padding:0"><img src="${pic(p.id)}" alt="" loading="lazy"></a>`).join('');
+function add(id,n,date){const l=cart.find(l=>l.id===id&&l.date===date);l?l.n=Math.min(99,l.n+n):cart.push({id,n,date});draw();toast('장바구니에 담았어요')}
+function sums(){let ship=0,all=0;for(const l of cart){const p=by(l.id);all+=p.price*l.n;if(!pick(p))ship+=p.price*l.n}const fee=ship&&ship<30000?3000:0;return{ship,all,fee}}
+function draw(){
+ save('pg-cart',cart);const{ship,all,fee}=sums();$('n-cart').textContent=cart.reduce((a,l)=>a+l.n,0)||'';
+ $('lines').innerHTML=cart.map((l,i)=>{const p=by(l.id);return`<div class="ln"><img src="${pic(p.id)}" alt=""><div><b>${p.name}</b><small>${pick(p)?'매장 픽업 '+String(l.date).replace(/[^\d-]/g,''):'택배 배송'}</small></div><div class="r"><span class="qty"><button data-q="${i},-1" aria-label="수량 줄이기">−</button><span>${+l.n}</span><button data-q="${i},1" aria-label="수량 늘리기">+</button></span><span>${won(p.price*l.n)}<br><button class="del" data-del="${i}">삭제</button></span></div></div>`}).join('')||'<p style="padding:30px 0">아직 담은 상품이 없어요. 진열대에서 마음에 드는 빵을 담아 보세요.</p>';
+ $('sum').innerHTML=cart.length?`${ship?`<p>${fee?won(30000-ship)+' 더 담으면 택배비 무료':'택배비가 무료예요'}</p><div class="free"><i style="width:${Math.min(100,ship/300)}%"></i></div>`:''}<div><span>상품 금액</span><span>${won(all)}</span></div><div><span>택배비</span><span>${won(fee)}</span></div><div class="tot"><span>합계</span><span>${won(all+fee)}</span></div><button class="btn" id="go-order">주문서 쓰기</button>`:'<button class="btn" data-close>상품 보러 가기</button>';
+}
+function detail(id){const p=cur=by(id);qty=1;
+ $('pd').innerHTML=`<button class="x" data-close aria-label="닫기">×</button><div class="in" style="background:var(--tile)"><span class="ph"><img src="${pic(id)}" alt="${p.name}"></span><div class="t"><h2>${p.name}</h2><p>${p.desc}.</p><p class="price">${won(p.price)}</p><dl><dt>구성</dt><dd>${p.unit}</dd><dt>받는 방법</dt><dd>${pick(p)?'매장 픽업':'택배 (3만 원 이상 무료)'}</dd><dt>알레르기</dt><dd>${p.al} (예시)</dd></dl>${pick(p)?`<label for="p-date" style="font-weight:700">픽업 날짜<input class="field" type="date" id="p-date" min="${day(2)}" value="${day(2)}"></label>`:''}<div class="qty"><button data-pq="-1" aria-label="수량 줄이기">−</button><span id="p-q">1</span><button data-pq="1" aria-label="수량 늘리기">+</button></div><button class="btn" id="p-add">${won(p.price)} 담기</button><a href="#item-${id}" data-close style="text-align:center;text-decoration:underline;padding:8px">상세페이지 보기</a></div></div>`;$('pd').showModal()}
+document.addEventListener('click',e=>{
+ if(e.target.tagName==='DIALOG'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();return}
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.go||d.cat){cat=d.go||d.cat;if(d.go)reset();grid()}
+ if(d.tag){const on=$('q').value===d.tag;reset();cat='all';if(!on)$('q').value=d.tag;grid();$('shop').scrollIntoView()}
+ if(b.id==='v-grid'||b.id==='v-list'){view=b.id.slice(2);save('pg-view',view);grid()}
+ if(d.cat)document.querySelector(`#chips [data-cat=${cat}]`).focus();
+ if(d.like){likes=likes.includes(d.like)?likes.filter(x=>x!==d.like):[...likes,d.like];save('pg-like',likes);grid();document.querySelector(`[data-like=${d.like}]`)?.focus()}
+ if(d.open)detail(d.open);if(d.add)add(d.add,1);
+ if('close'in d)b.closest('dialog').close();
+ if(d.pq){qty=Math.max(1,Math.min(99,qty+ +d.pq));$('p-q').textContent=qty;$('p-add').textContent=won(cur.price*qty)+' 담기'}
+ if(b.id==='p-add'){const x=$('p-date');if(x&&!x.reportValidity())return;if(x&&!x.value){x.focus();toast('픽업 날짜를 골라 주세요');return}$('pd').close();add(cur.id,qty,x?.value)}
+ if(d.q){const[i,n]=d.q.split(',').map(Number);cart[i].n=Math.min(99,cart[i].n+n);if(cart[i].n<1)cart.splice(i,1);draw()}
+ if(d.del){cart.splice(+d.del,1);draw()}
+ if(b.id==='b-cart')$('cd').showModal();
+ if(b.id==='b-search'){goHome();$('shop').scrollIntoView();$('q').focus({preventScroll:true})}
+ if(b.id==='b-like'){goHome();cat='like';reset();grid();$('shop').scrollIntoView()}
+ if(b.id==='go-order'){const{ship,all,fee}=sums();$('cd').close();$('oform').hidden=false;$('oform').style.display='';$('ok').hidden=true;$('addr-l').hidden=!ship;$('addr-l').style.display=ship?'':'none';$('o-addr').required=!!ship;$('o-sum').textContent='결제 예정 금액 '+won(all+fee);$('od').showModal()}
+});
+$('q').addEventListener('input',grid);
+for(const k of['p-min','p-max'])$(k).addEventListener('input',e=>{const a=$('p-min'),b=$('p-max');if(+a.value>+b.value)e.target.value=k==='p-min'?b.value:a.value;price();grid()});
+$('nform').addEventListener('submit',e=>{e.preventDefault();e.target.reset();$('n-msg').textContent='시안이라 이메일은 저장되지 않았습니다.'});$('sort').addEventListener('change',grid);$('g-date').min=day(3);
+$('gform').addEventListener('submit',e=>{e.preventDefault();e.target.reset();$('g-msg').textContent='양식이 잘 작동해요. 시안이라 문의는 전송되지 않았습니다.'});
+$('oform').addEventListener('submit',e=>{e.preventDefault();e.target.reset();$('oform').style.display='none';$('ok').hidden=false;cart=[];draw()});
+// 상단 롤링 배너 5장 (모두 3:1, 2400x800): [이미지, 설명, 누르면 보여 줄 분류(비우면 단체·선물)]
+const B=[
+['b-xmas','Merry Christmas, 12월 25일. 크리스마스 케이크 보기','cake'],
+['b-year','Happy New Year, New Dreams. 새해 선물 문의하기',''],
+['b-choc','Chocolate, cut by hand. 손으로 자른 초콜릿 디저트 보기','mini'],
+['b-pink','Made with Love, Just for You! 케이크 보기','cake'],
+['b-fresh','Freshly Baked, Just for You! 갓 구운 빵 전체 보기','all']];
+const N=B.length,tr=$('track'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let play=!still,hold=0,rt,step=1;
+tr.innerHTML=[0,1,2].map(c=>B.map(([im,t,g])=>`<a class="ban" ${g?`href="#shop" data-go="${g}"`:'href="#group"'} draggable="false" ${c===1?'':'inert aria-hidden="true"'}><img src="img/${im}.jpg" alt="${t}" draggable="false"></a>`).join('')).join('');
+const at=()=>Math.round(tr.scrollLeft/step),jump=i=>tr.scrollTo({left:i*step,behavior:'instant'});
+const wrapAt=()=>{const i=at();if(i<N)jump(i+N);else if(i>=2*N)jump(i-N)};
+const go=d=>{wrapAt();tr.scrollTo({left:(at()+d)*step,behavior:still?'instant':'smooth'})};
+const mark=()=>{const k=at()%N;$('r-n').textContent=`${k+1} / ${N}`};
+const icon=()=>{$('r-play').innerHTML=`<svg viewBox="0 0 24 24"><path d="${play?'M8 5v14M16 5v14':'M8 5l11 7-11 7Z'}"/></svg>`;$('r-play').setAttribute('aria-label',play?'자동 넘김 정지':'자동 넘김 시작')};
+let tick;const again=()=>{clearInterval(tick);tick=setInterval(()=>{if(tr.clientWidth&&play&&!hold&&!document.hidden&&!document.querySelector('dialog[open]'))go(1)},4500)};
+const fit=()=>{const k=at()%N||0,b=tr.children;step=b[1].offsetLeft-b[0].offsetLeft;jump(N+k)};
+tr.addEventListener('scroll',()=>{mark();clearTimeout(rt);rt=setTimeout(wrapAt,160)},{passive:true});
+tr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=1});tr.addEventListener('pointerleave',()=>hold=0);
+tr.addEventListener('touchstart',()=>hold=1,{passive:true});for(const t of['touchend','touchcancel'])tr.addEventListener(t,()=>{hold=0;again()});
+tr.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold=1});tr.addEventListener('focusout',()=>hold=0);
+$('roll').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d);again()}});
+$('r-prev').onclick=()=>{go(-1);again()};$('r-next').onclick=()=>{go(1);again()};$('r-play').onclick=()=>{play=!play;icon();again()};
+let bw=0;const ro=new ResizeObserver(()=>{if(!tr.clientWidth){bw=0;return}if(tr.clientWidth!==bw){bw=tr.clientWidth;fit();mark()}});ro.observe(tr);
+icon();again();
+price();grid();draw();
+// 공지사항: [필독 여부, 제목, 날짜, 내용]
+const NOTICES=[
+[1,'크리스마스 케이크 예약 안내','2026-12-21','크리스마스 케이크는 픽업 이틀 전까지 예약해 주세요.\n상품 화면에서 날짜를 고르면 그날에 맞춰 준비해요.'],
+[1,'주문 전 알레르기 안내를 꼭 확인해 주세요','2026-12-18','밀, 우유, 달걀, 견과류가 들어 있는 상품이 있어요.\n필독 주의사항과 상품 상세 화면의 알레르기 표시를 먼저 확인해 주세요.'],
+[0,'연말연시 배송과 휴무 안내','2026-12-15','1월 1일은 쉬어요. 12월 31일 오후 2시 이후 주문은 1월 2일 이후 영업일에 순서대로 보내요.'],
+[0,'새해 선물과 답례품 문의를 받아요','2026-12-10','인원과 예산, 필요한 날짜를 단체·선물 문의에 남기면 어울리는 구성을 제안해 드려요.'],
+[0,'포근오븐 온라인 쇼핑몰을 열었어요','2026-12-01','빵과 페이스트리는 택배로, 케이크와 미니 디저트는 매장 픽업으로 만나 보세요.']];
+// 자주 묻는 질문: [분류, 질문, 답변]
+const FAQ=[
+['픽업','케이크를 택배로 받을 수 있나요?','케이크는 모양이 흐트러지기 쉬워 매장 픽업만 가능해요.'],
+['픽업','예약한 픽업 날짜를 바꿀 수 있나요?','만들기 전이라면 바꿀 수 있어요. 픽업 이틀 전까지 알려 주세요.'],
+['배송','주문한 날 바로 보내 주나요?','평일 오후 2시 전에 주문한 빵과 페이스트리는 당일 발송하고, 보통 다음 날 도착해요.'],
+['상품','빵은 얼마나 보관할 수 있나요?','받은 날 드시는 것이 가장 맛있어요. 남은 빵은 밀봉해 냉동해 주세요.'],
+['상품','견과류를 빼고 만들 수 있나요?','한 주방에서 함께 만들어 견과류가 섞일 수 있어요. 알레르기가 있다면 주문하지 않는 것이 안전해요.'],
+['단체 주문','단체 주문은 몇 명부터 가능한가요?','10명부터 문의할 수 있어요. 인원과 예산을 남겨 주시면 구성을 제안해 드려요.']];
+// 리뷰 화면 예시: [상품, 안내 문구] (실제 구매 후기가 생기면 지우세요)
+const SAMPLE=[['mooncake','케이크 맛과 모양에 대한 구매 후기가 이 자리에 보여요.'],['almond','빵의 식감과 신선함에 대한 후기가 이 자리에 보여요.'],['roll','포장과 픽업 과정에 대한 후기가 이 자리에 보여요.']];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),today=()=>day(0);
+const STAR=n=>`<span class="stars" ${n?`role="img" aria-label="5점 만점에 ${n}점"`:'aria-hidden="true"'}>${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'f':''}"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg>`).join('')}</span>`;
+let myQ=load('pg-qna',[]),myR=load('pg-review',[]).filter(x=>by(x.id));
+$('notices').innerHTML=NOTICES.map(([m,t,d,b])=>`<details><summary><span class="tag ${m?'on':''}">${m?'필독':'안내'}</span><span>${t}</span><time datetime="${d}">${d.replaceAll('-','.')}</time></summary><p>${b}</p></details>`).join('');
+$('r-item').innerHTML=P.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+const boards=()=>{
+ $('qnas').innerHTML=myQ.map((x,i)=>`<details><summary><span class="tag">${esc(x.k)}</span><span>${esc(x.t)}</span><span class="st">답변 대기</span></summary><p>${esc(x.b)}\n\n${esc(x.n)}, ${esc(x.d)} <button class="del" data-dq="${i}" style="text-decoration:underline;min-height:32px;margin-left:8px">삭제</button></p></details>`).join('')+FAQ.map(([k,q,a])=>`<details><summary><span class="tag">${k}</span><span>${q}</span><span class="st">답변 완료</span></summary><p>${a}</p></details>`).join('');
+ $('rev-sum').textContent=myR.length?`등록된 리뷰 ${myR.length}개, 평균 ${(myR.reduce((a,x)=>a+ +x.s,0)/myR.length).toFixed(1)}점`:'아직 등록된 리뷰가 없어요. 아래 카드는 화면 예시입니다.';
+ $('revs').innerHTML=myR.map((x,i)=>`<article class="rev"><img src="${pic(x.id)}" alt=""><div><p class="meta" style="margin:0 0 8px">${STAR(+x.s)}<span>${esc(x.d)}</span></p><h2>${by(x.id).name}</h2><p>${esc(x.b)}</p><p class="meta"><span>${esc(x.n)}</span><button data-dr="${i}" style="text-decoration:underline;min-height:32px">삭제</button></p></div></article>`).join('')+SAMPLE.map(([id,t])=>`<article class="rev"><img src="${pic(id)}" alt="" loading="lazy"><div><p class="meta" style="margin:0 0 8px">${STAR(0)}<span class="tag">화면 예시</span></p><h2>${by(id).name}</h2><p>${t}</p></div></article>`).join('');
+};
+$('qform').addEventListener('submit',e=>{e.preventDefault();myQ.unshift({k:$('q-kind').value,n:$('q-name').value.trim(),t:$('q-title').value.trim(),b:$('q-body').value.trim(),d:today()});save('pg-qna',myQ);e.target.reset();boards();$('q-msg').textContent='질문을 등록했어요. 목록 맨 위에서 확인할 수 있어요.'});
+$('rform').addEventListener('submit',e=>{e.preventDefault();myR.unshift({id:$('r-item').value,n:$('r-name').value.trim(),s:+document.querySelector('[name=rate]:checked').value,b:$('r-body').value.trim(),d:today()});save('pg-review',myR);e.target.reset();boards();$('r-msg').textContent='리뷰를 등록했어요. 맨 앞에서 확인할 수 있어요.'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dq],[data-dr]');if(!b)return;if(b.dataset.dq){myQ.splice(+b.dataset.dq,1);save('pg-qna',myQ)}else{myR.splice(+b.dataset.dr,1);save('pg-review',myR)}boards()});
+// 상품 상세페이지 글: 상품 id: [제목, 소개, [특징 3가지], 맛있게 먹는 법]
+const D={
+almond:['결마다 고소한<br>아몬드 한 겹','버터 향이 밴 얇은 결 사이에서 아몬드가 바삭하게 씹혀요. 겉은 바삭하고 속은 촉촉한 크루아상이에요.',['얇게 접어 살린 결','고소하게 씹히는 아몬드','윤기 나게 구운 겉면'],'오븐이나 에어프라이어에 살짝 데우면 결이 다시 바삭해져요.'],
+mooncake:['하얀 크림 위에<br>붉은 과일을 가득','바닐라 시트와 생크림을 번갈아 쌓고, 딸기와 붉은 과일을 넉넉히 올렸어요. 생일과 기념일에 잘 어울려요.',['바닐라 향 시트','부드러운 생크림','층층이 보이는 단면'],'냉장고에서 꺼내 10분쯤 두었다가 자르면 크림이 부드러워요.'],
+berry:['바삭한 퍼프에<br>새콤한 베리 한가득','동그랗게 구운 퍼프 안에 산딸기와 블루베리를 채웠어요. 새콤한 맛과 버터 향이 잘 어울려요.',['바삭한 퍼프 결','산딸기와 블루베리','한 손에 들어오는 크기'],'차갑게 식힌 홍차나 탄산수와 함께 드셔 보세요.'],
+lava:['한 스푼 뜨면<br>진한 초콜릿','타르트 껍질 안에 윤기 나는 초콜릿을 가득 채웠어요. 진한 초콜릿을 좋아하는 분께 추천해요.',['윤기 나는 초콜릿 필링','단단하게 구운 타르트지','진하고 묵직한 단맛'],'따뜻한 우유나 쓴맛이 있는 커피와 잘 어울려요.'],
+brioche:['꿀 향이 은은한<br>포근한 브리오슈','달걀과 버터를 넣은 반죽에 꿀과 바닐라 향을 더했어요. 폭신하게 찢어지는 식감이에요.',['폭신한 속살','은은한 꿀과 바닐라','반짝이는 겉면'],'살짝 구워 버터를 올리면 아침 식사로 좋아요.'],
+roll:['돌돌 말아 담은<br>분홍빛 딸기','딸기 시트로 하얀 크림을 감싼 롤케이크예요. 한 조각으로 가볍게 즐기기 좋아요.',['딸기를 넣은 분홍 시트','가운데 가득한 크림','혼자 먹기 좋은 한 조각'],'차갑게 두었다가 드시면 크림이 단단해 자르기 쉬워요.'],
+pretzel:['쫄깃한 프레첼에<br>달콤한 캐러멜','매듭 모양으로 구운 프레첼에 캐러멜을 얇게 입혔어요. 달콤하면서 고소한 맛이 이어져요.',['쫄깃한 반죽','얇게 입힌 캐러멜','들고 먹기 좋은 모양'],'진한 커피와 함께 드시면 단맛이 잘 어울려요.'],
+truffle:['다크 초콜릿을<br>봉긋하게 올린 한 입','초콜릿 반죽 위에 다크 초콜릿 크림을 봉긋하게 올렸어요. 달기보다 진한 맛이에요.',['진한 초콜릿 반죽','봉긋한 다크 크림','쌉싸름한 끝맛'],'냉장고에서 꺼내 잠시 두면 크림이 부드러워져요.'],
+danish:['겹겹이 접은 반죽에<br>캐러멜 한 바퀴','여러 번 접은 데니쉬 반죽에 캐러멜을 더해 구웠어요. 가장자리는 바삭하고 가운데는 촉촉해요.',['겹겹이 살아 있는 결','달콤한 캐러멜','노릇하게 구운 끝'],'살짝 데운 뒤 바닐라 아이스크림을 곁들여 보세요.'],
+rose:['분홍빛으로 채운<br>로제 딸기 케이크','분홍 딸기 크림과 폭신한 시트를 번갈아 쌓고 딸기를 올렸어요. 사진으로 남기기 좋은 케이크예요.',['분홍빛 딸기 크림','폭신한 딸기 시트','위에 올린 딸기'],'드시기 전까지 냉장 보관하고, 자를 때 칼을 따뜻하게 데우면 단면이 깔끔해요.'],
+madeleine:['버터 향 가득한<br>촉촉한 마들렌','버터를 넉넉히 넣어 구운 마들렌이에요. 겉은 노릇하고 속은 촉촉해요.',['진한 버터 향','촉촉한 속살','가볍게 즐기는 크기'],'따뜻한 홍차에 살짝 적셔 드셔 보세요.'],
+shortcake:['딸기 단면이 보이는<br>한 조각','하얀 크림 사이로 딸기 단면이 보이는 쇼트케이크예요. 가볍고 산뜻한 맛이에요.',['폭신한 시트','가벼운 크림','사이사이 들어간 딸기'],'차가운 우유나 산뜻한 차와 잘 어울려요.'],
+cinnamon:['돌돌 말아 구운<br>시나몬 향','반죽에 시나몬을 넣고 돌돌 말아 구웠어요. 한 겹씩 풀어 먹는 재미가 있어요.',['은은한 시나몬 향','겹겹이 말린 반죽','노릇한 겉면'],'따뜻하게 데우면 시나몬 향이 더 진해져요.'],
+honey:['꽃과 벌집을 얹은<br>달콤한 케이크','꿀 크림을 매끈하게 바르고 벌집 모양 장식과 꽃 장식을 올렸어요. 은은하고 부드러운 단맛이에요.',['은은한 꿀 크림','벌집 모양 장식','매끈하고 깔끔한 모양'],'꽃 장식은 떼어 내고 드세요. 꿀이 들어 있어 만 1세 미만 아기에게는 주지 마세요.'],
+stick:['손에 들고 먹는<br>버터 스틱','길쭉하게 구워 손에 들고 먹기 좋은 버터 스틱이에요. 두 개가 한 묶음이에요.',['고소한 버터 풍미','들고 먹기 좋은 모양','나눠 먹기 좋은 2개입'],'수프나 샐러드에 곁들이면 가벼운 식사가 돼요.'],
+puff:['크런치 아래 숨은<br>초콜릿 크림','퍼프 속에 초콜릿 크림을 채우고 바삭한 크런치를 얹었어요. 바삭함과 부드러움이 함께 있어요.',['바삭한 초코 크런치','속을 채운 초콜릿 크림','동그란 한 개 구성'],'받은 날 드셔야 크런치가 가장 바삭해요.'],
+raspberry:['반짝이는<br>라즈베리 타르트','바삭한 타르트 위에 라즈베리를 올렸어요. 새콤한 맛이 입안을 산뜻하게 해 줘요.',['새콤한 라즈베리','바삭한 타르트지','반짝이는 윤기'],'플레인 요거트를 곁들이면 더 산뜻해요.'],
+pistachio:['피스타치오가<br>콕콕 박힌 비스킷','담백한 비스킷에 피스타치오를 넣어 구웠어요. 많이 달지 않아 차와 함께 먹기 좋아요.',['고소한 피스타치오','담백한 단맛','포슬포슬한 식감'],'살짝 데운 뒤 잼이나 크림을 발라 드셔 보세요.']};
+const TONE={bread:'#f3dcb4',pastry:'#f1d3b0',cake:'#efcfc6',mini:'#e9d8cc'};
+D.brioche[3]+=' 꿀이 들어 있어 만 1세 미만 아기에게는 주지 마세요.';
+let it,iq=1;
+const itemSum=()=>{$('d-q').textContent=iq;$('d-sum').textContent=won(it.price*iq)};
+function itemPage(p){
+ it=p;iq=1;const d=D[p.id],pk=pick(p),im=pic(p.id),rv=myR.filter(x=>x.id===p.id);
+ $('item').innerHTML=`<p class="crumb"><a href="#shop" data-go="all">상품</a> &gt; <a href="#shop" data-go="${p.cat}">${C[p.cat]}</a> &gt; ${p.name}</p>
+<div class="buyer"><div><div class="shot"><button class="like" data-like="${p.id}" aria-pressed="${likes.includes(p.id)}" aria-label="${p.name} 찜하기">${heart}</button><img id="d-img" src="${im}" alt="${p.name}"></div>
+<div class="th" role="group" aria-label="사진 보기">${[['','전체 사진'],['near','가까이 본 사진'],['near2','옆을 가까이 본 사진']].map(([c,t],i)=>`<button data-shot="${c}" aria-pressed="${!i}" aria-label="${t}"><img class="${c}" src="${im}" alt=""></button>`).join('')}</div></div>
+<div class="info"><h1 id="item-t" tabindex="-1">${p.name}</h1><p class="lead">${p.desc}.</p><p class="cost">${won(p.price)}</p>
+<dl><dt>구성</dt><dd>${p.unit}</dd><dt>받는 방법</dt><dd>${pk?'매장 픽업':'택배'}</dd><dt>${pk?'예약':'배송비'}</dt><dd>${pk?'픽업 이틀 전까지':'3,000원 (3만 원 이상 무료)'}</dd><dt>알레르기</dt><dd>${p.al} (예시)</dd></dl>
+${pk?`<label class="pickd" for="d-date">픽업 날짜<input class="field" type="date" id="d-date" min="${day(2)}" value="${day(2)}"></label>`:''}
+<div class="qty"><button data-iq="-1" aria-label="수량 줄이기">−</button><span id="d-q">1</span><button data-iq="1" aria-label="수량 늘리기">+</button></div>
+<p class="total"><span>합계</span><b id="d-sum"></b></p><div class="two-btn"><button class="btn ghost" id="d-add">장바구니 담기</button><button class="btn" id="d-buy">${pk?'바로 예약하기':'바로 주문하기'}</button></div></div></div>
+<div class="sec" role="group" aria-label="상세 내용 바로가기">${[['story','상세정보'],['spec','상품정보'],['ship',pk?'픽업 안내':'배송 안내'],['rv',`리뷰 ${rv.length}`]].map(([k,t])=>`<button data-sec="d-${k}">${t}</button>`).join('')}</div>
+<section class="block story" id="d-story"><div class="wide" style="background:${/mooncake|shortcake|honey|roll/.test(p.id)?'#f8ede1':TONE[p.cat]}"><img src="${im}" alt="" loading="lazy"><div><h2>${d[0]}</h2><p>${d[1]}</p></div></div>
+<ul class="pts">${d[2].map(t=>`<li>${t}</li>`).join('')}</ul><p class="serve"><b>이렇게 드셔 보세요</b>${d[3]}</p></section>
+<section class="block" id="d-spec"><h2>상품정보</h2><table class="spec"><tbody>${[['상품명',p.name],['분류',C[p.cat]],['구성',p.unit],['알레르기 유발 재료',p.al+' (예시). 같은 주방에서 견과류도 다뤄요.'],['보관 방법',p.cat==='bread'||p.cat==='pastry'?(p.id==='berry'||p.id==='raspberry'?'냉장 보관':'당일 섭취, 남으면 밀봉해 냉동'):'냉장 보관'],['소비기한','등록 예정'],['원재료와 원산지','등록 예정'],['제조원과 연락처','등록 예정']].map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></section>
+<section class="block" id="d-ship"><h2>${pk?'픽업 안내':'배송 안내'}</h2><ul class="ship">${(pk?['픽업 이틀 전까지 예약해 주세요.','매장에서만 받을 수 있고 배송비는 없어요.','이동할 때 상자를 평평하게 두고, 받은 뒤 바로 냉장 보관해 주세요.','만들기 시작한 상품은 취소가 어려워요.']:['평일 오후 2시 전에 주문하면 당일 발송하고, 보통 다음 날 도착해요.','택배비는 3,000원이고 택배 상품 합계가 3만 원 이상이면 무료예요.','파손되거나 잘못 온 상품은 받은 날 사진과 함께 알려 주세요.']).map(t=>`<li>${t}</li>`).join('')}</ul></section>
+<section class="block" id="d-rv"><h2>리뷰</h2>${rv.length?`<div class="revs">${rv.map(x=>`<article class="rev"><div><p class="meta" style="margin:0 0 8px">${STAR(+x.s)}<span>${esc(x.d)}</span></p><p>${esc(x.b)}</p><p class="meta">${esc(x.n)}</p></div></article>`).join('')}</div><p style="text-align:center;margin-top:18px">`:'<p class="empty">아직 이 상품의 리뷰가 없어요.<br>'}<a class="btn" href="#review" data-rv="${p.id}">리뷰 쓰기</a></p></section>
+<section class="block"><h2>함께 보면 좋은 상품</h2><div class="grid rel">${[...P.filter(x=>x.cat===p.cat&&x!==p),...P.filter(x=>x.cat!==p.cat)].slice(0,4).map(card).join('')}</div></section>`;itemSum();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.like)for(const x of document.querySelectorAll('#item [data-like]'))x.setAttribute('aria-pressed',likes.includes(x.dataset.like));
+ if('shot'in d){$('d-img').className=d.shot;for(const x of document.querySelectorAll('[data-shot]'))x.setAttribute('aria-pressed',x===b)}
+ if(d.iq){iq=Math.max(1,Math.min(99,iq+ +d.iq));itemSum()}
+ if(d.sec)$(d.sec).scrollIntoView();
+ if(d.rv)$('r-item').value=d.rv;
+ if(b.id==='d-add'||b.id==='d-buy'){const x=$('d-date');if(x&&(!x.reportValidity()||!x.value)){x.focus();toast('픽업 날짜를 골라 주세요');return}add(it.id,iq,x?.value);if(b.id==='d-buy')$('go-order').click()}
+});
+// 페이지 전환: 주소 끝의 #item-상품id, #notice, #must-read, #qna, #review
+let homeY=0,byClick=false;document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))byClick=true},true);
+const VIEW={notice:'공지사항','must-read':'필독 주의사항',qna:'Q&A',review:'리뷰'};
+function route(first){
+ const id=location.hash.slice(1),v=VIEW[id],p=id.startsWith('item-')?by(id.slice(5)):null,ck=byClick;byClick=false;
+ if(!$('home').hidden)homeY=scrollY;
+ $('home').hidden=!!(v||p);$('sub').hidden=!v;$('item').hidden=!p;
+ for(const a of document.querySelectorAll('header nav a,.tabs a')){const h=a.getAttribute('href').slice(1),on=p?h==='shop'&&a.dataset.go==='all':v?h===id||(!a.closest('.tabs')&&h==='notice'&&id!=='review'):h==='shop'&&a.dataset.go==='all';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+ if(v){$('sub-t').textContent=v;for(const x of document.querySelectorAll('[data-view]'))x.hidden=x.dataset.view!==id;scrollTo({top:0,behavior:'instant'});if(first!==true)$('sub-t').focus({preventScroll:true})}
+ else if(p){itemPage(p);scrollTo({top:0,behavior:'instant'});if(first!==true)$('item-t').focus({preventScroll:true})}
+ else if(first!==true){if(ck&&id)$(id)?.scrollIntoView();else if(!ck)scrollTo({top:homeY,behavior:'instant'})}
+}
+const goHome=()=>{if($('home').hidden){location.hash='shop';byClick=true;route(true);byClick=true}};
+addEventListener('hashchange',route);boards();route(true);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
