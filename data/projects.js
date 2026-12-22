@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오후 8:29:26
+// 마지막 저장: 2026. 12. 22. 오후 8:37:11
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -197,23 +197,25 @@ const PROJECTS = [
     "id": "proposal-05",
     "category": "proposal",
     "type": "",
-    "title": "제안서 프로젝트 5",
-    "summary": "한 줄 요약이 들어갑니다.",
+    "title": "LED 디스플레이 3단 리플렛",
+    "summary": "회사 3단접지 리플렛",
     "client": "기관·기업 유형",
     "role": "맡은 역할",
-    "overview": "프로젝트 배경과 목표가 2~3문장 들어갑니다.",
+    "overview": "영업용 인쇄파일",
     "tasks": [
-      "담당 업무 1",
-      "담당 업무 2",
-      "담당 업무 3"
+      "기획부터 인쇄까지 전체 디자인작업"
     ],
     "result": "",
     "tools": "",
     "timeSaved": "",
     "refined": "",
     "link": "",
-    "images": [],
-    "visible": false
+    "images": [
+      "images/proposal-05-mxymnmau.jpg",
+      "images/proposal-05-mxymnrag.jpg",
+      "images/proposal-05-mxymntw1.jpg"
+    ],
+    "visible": true
   },
   {
     "id": "kiosk-01",
