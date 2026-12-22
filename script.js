@@ -10,9 +10,30 @@
   const video = (src, alt, extra = "") => `<video src="${esc(src)}" aria-label="${esc(alt)}" muted loop playsinline preload="metadata" ${extra}></video>`;
   // 화면에 보일 때만 재생하고, 벗어나면 멈추기
   const watch = new IntersectionObserver(list => list.forEach(({target: v, isIntersecting}) => {
-    if (isIntersecting) v.play().catch(() => {}); else v.pause();
+    v.dataset.seen = isIntersecting ? "1" : "";
+    if (isIntersecting && !v.classList.contains("wait")) v.play().catch(() => {}); else v.pause();
   }), {threshold: 0.25});
   const autoplay = root => root.querySelectorAll("video[data-auto]").forEach(v => { v.muted = true; watch.observe(v); });
+  // 카드에 영상이 여러 개면 하나가 끝날 때 다음 영상으로 이어서 재생하기
+  const cardVideos = p => p.images.filter(isVideo).map((src, k) => video(src, `${p.title} 영상 ${k + 1}`, `data-auto${k ? ' class="wait"' : ""}`)).join("");
+  const playInTurn = ph => {
+    const vs = [...ph.querySelectorAll("video")];
+    if (vs.length < 2) return;
+    ph.classList.add("reel");
+    vs.forEach((v, k) => {
+      v.loop = false;
+      v.addEventListener("ended", () => {
+        // 불러오지 못한 영상은 건너뛰기
+        let next = v;
+        for (let i = 1; i <= vs.length; i++) { const c = vs[(k + i) % vs.length]; if (!c.error && c.isConnected) { next = c; break; } }
+        next.currentTime = 0;
+        if (next === v) { if (v.dataset.seen) v.play().catch(() => {}); return; }
+        next.addEventListener("playing", () => v.classList.add("wait"), {once: true});
+        next.classList.remove("wait");
+        if (next.dataset.seen) next.play().catch(() => {});
+      });
+    });
+  };
   const shown = PROJECTS.filter(p => p.visible !== false);
   const catNo = i => String(i + 1).padStart(2, "0");
 
@@ -49,7 +70,7 @@
       return `<li><b>${esc(name)}</b>${when ? `<span>${esc(when)}</span>` : ""}${who ? `<span>${esc(who)}</span>` : ""}</li>`;
     }).join("")}</ol></div>`;
   const card = p => `<button type="button" class="card" data-id="${esc(p.id)}" data-type="${esc(p.type)}">
-      <div class="ph">${isVideo(p.images[0]) ? video(p.images[0], p.title + " 영상", "data-auto") : img(p.images[0], p.title + " 대표 이미지")}</div>
+      <div class="ph">${isVideo(p.images[0]) ? cardVideos(p) : img(p.images[0], p.title + " 대표 이미지")}</div>
       ${p.type ? `<small>${esc(p.type)}</small>` : ""}
       <h4>${esc(p.title)}</h4>
       <p class="muted">${esc(p.summary)}</p>
@@ -71,6 +92,7 @@
     </section>`;
   }).join("");
 
+  document.querySelectorAll(".card .ph").forEach(playInTurn);
   autoplay($("cats"));
 
   document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", e => {
@@ -114,7 +136,7 @@
     const pics = p.images.length ? p.images : [""];
     n = pics.length;
     slides.innerHTML = pics.map((src, k) => isVideo(src) ? video(src, `${p.title} 영상 ${k + 1}`, "controls data-auto") : src ? `<img src="${esc(src)}" alt="${esc(p.title)} 이미지 ${k + 1}">` : `<div class="ph">이미지 준비 중</div>`).join("");
-    thumbs.innerHTML = n > 1 ? pics.map((src, k) => `<button type="button" aria-label="이미지 ${k + 1} 보기">${isVideo(src) ? video(src, "") : src ? `<img src="${esc(src)}" alt="">` : k + 1}</button>`).join("") : "";
+    thumbs.innerHTML = n > 1 ? pics.map((src, k) => `<button type="button" aria-label="이미지 ${k + 1} 보기">${isVideo(src) ? video(src, "", "data-auto") : src ? `<img src="${esc(src)}" alt="">` : k + 1}</button>`).join("") : "";
     $("m-ctrl").hidden = n < 2;
     $("m-cat").innerHTML = `${esc(c?.ko || "")}${p.type ? " · " + esc(p.type) : ""}`;
     $("m-title").textContent = p.title;
@@ -123,12 +145,12 @@
       (p.tasks?.length ? `<section><h4>${p.category === "ai" ? "작업 과정" : "내가 한 일"}</h4><ul>${p.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>` : "") +
       part("결과", p.result) + (p.link && /^https:\/\//.test(p.link) ? `<a class="out" href="${esc(p.link)}" target="_blank" rel="noopener">사이트 보기 ↗</a>` : "");
     modal.hidden = false; modal.querySelector(".box").scrollTop = 0; document.body.style.overflow = "hidden";
-    slides.scrollLeft = 0; mark(); autoplay(slides); $("close").focus();
+    slides.scrollLeft = 0; mark(); autoplay(slides); autoplay(thumbs); $("close").focus();
   });
   thumbs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...thumbs.children].indexOf(b)); });
   $("prev").addEventListener("click", () => go(cur - 1));
   $("next").addEventListener("click", () => go(cur + 1));
-  const close = () => { slides.querySelectorAll("video").forEach(v => { watch.unobserve(v); v.pause(); }); modal.hidden = true; document.body.style.overflow = ""; opener?.focus(); };
+  const close = () => { [...slides.querySelectorAll("video"), ...thumbs.querySelectorAll("video")].forEach(v => { watch.unobserve(v); v.pause(); }); modal.hidden = true; document.body.style.overflow = ""; opener?.focus(); };
   $("close").addEventListener("click", close);
   modal.addEventListener("click", e => { if (e.target === modal) close(); });
   document.addEventListener("keydown", e => {

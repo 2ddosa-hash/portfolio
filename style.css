@@ -152,3 +152,6 @@ footer{font-size:13px;color:#8f897e;padding:24px 0 40px;border-top:1px solid #2a
 /* 영상 */
 .ph video,.thumbs video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .slides video{flex:0 0 100%;width:100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:contain;background:#1c1b1a;display:block}
+.ph.reel{position:relative}
+.ph.reel video{position:absolute;inset:0}
+.ph.reel video.wait{opacity:0}
