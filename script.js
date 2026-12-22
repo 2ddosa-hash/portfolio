@@ -45,6 +45,17 @@
   $("meta-cats").textContent = CATEGORIES.map(c => c.ko).join(" · ");
   $("meta-year").textContent = new Date().getFullYear();
 
+  // 첫 화면 사진 높이를 왼쪽 글자 묶음(작은 제목 ~ 작업물 보기 버튼) 높이에 맞추기
+  const heroText = document.querySelector(".hero .wrap > div");
+  if (heroText) {
+    const fit = () => {
+      const meta = document.querySelector(".hero .meta");
+      const h = heroText.getBoundingClientRect().height - (meta ? meta.getBoundingClientRect().height + 8 : 0);
+      document.documentElement.style.setProperty("--hero-h", Math.max(240, Math.round(h)) + "px");
+    };
+    const heroRO = new ResizeObserver(fit); heroRO.observe(heroText); fit();
+  }
+
   // 목차
   $("toc").innerHTML = CATEGORIES.map((c, i) =>
     `<li><a href="#${esc(c.id)}"><em>${catNo(i)}</em><b>${esc(c.ko)}</b><span>프로젝트 ${shown.filter(p => p.category === c.id).length}</span></a></li>`).join("") +
