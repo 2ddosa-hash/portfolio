@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오후 7:38:58
+// 마지막 저장: 2026. 12. 22. 오후 8:16:56
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -10,7 +10,7 @@ const SITE = {
   "about": "제안서, 키오스크, 병원 콘텐츠를 14년간 만들며 정보를 쉽게 전달하는 화면을 고민해 왔습니다. 기획부터 디자인, 납품까지 책임지고 마무리합니다. 지금은 AI 도구를 더해 카드뉴스, 상세페이지, 웹사이트를 더 빠르고 완성도 있게 만들고 있습니다.",
   "photo": "images/profile-mxykmtri.jpg",
   "aboutPhoto": "images/about-mxx59ota.jpg",
-  "email": "",
+  "email": "2ddosa@gmail.com",
   "sns": []
 };
 
@@ -111,9 +111,9 @@ const PROJECTS = [
     "refined": "",
     "link": "",
     "images": [
-      "images/proposal-01-mxx9l90d.jpg",
-      "images/proposal-01-mxx9lc5f.jpg",
-      "images/proposal-01-mxx9lfjv.jpg"
+      "images/proposal-01-mxylzhi8.jpg",
+      "images/proposal-01-mxylzkmy.jpg",
+      "images/proposal-01-mxylznoe.jpg"
     ],
     "visible": true
   },
