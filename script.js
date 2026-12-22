@@ -56,6 +56,13 @@
     const heroRO = new ResizeObserver(fit); heroRO.observe(heroText); fit();
   }
 
+  // ABOUT 사진 높이를 ABOUT ME 제목 높이에 맞추기
+  const aboutTitle = document.querySelector(".about .big");
+  if (aboutTitle) {
+    const fitAbout = () => document.documentElement.style.setProperty("--about-h", Math.max(200, Math.round(aboutTitle.getBoundingClientRect().height)) + "px");
+    const aboutRO = new ResizeObserver(fitAbout); aboutRO.observe(aboutTitle); fitAbout();
+  }
+
   // 목차
   $("toc").innerHTML = CATEGORIES.map((c, i) =>
     `<li><a href="#${esc(c.id)}"><em>${catNo(i)}</em><b>${esc(c.ko)}</b><span>프로젝트 ${shown.filter(p => p.category === c.id).length}</span></a></li>`).join("") +
