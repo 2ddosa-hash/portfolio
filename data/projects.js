@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오후 5:55:35
+// 마지막 저장: 2026. 12. 22. 오후 6:05:57
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -551,8 +551,8 @@ const PROJECTS = [
     "refined": "사람이 직접 고친 부분",
     "link": "",
     "images": [
-      "images/ai-05-mxygs09w.jpg",
-      "images/ai-05-mxygs4dv.jpg"
+      "images/ai-05-mxyhb0nw.jpg",
+      "images/ai-05-mxyhb5xy.jpg"
     ],
     "visible": true
   },
