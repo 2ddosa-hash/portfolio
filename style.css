@@ -56,7 +56,8 @@ nav a:hover,nav a:focus-visible{color:#fff;outline:none;text-decoration:underlin
 .about .wrap{padding-top:72px;padding-bottom:72px;display:grid;gap:36px;border-top:1px solid var(--line)}
 .about .big{font-size:clamp(64px,11vw,140px)}
 .about .photo{aspect-ratio:3/4}
-.about p{max-width:36em}
+.about p{max-width:36em;word-break:keep-all}
+#about-text{margin-top:0}
 .timeline{margin-top:28px;border-top:2px solid var(--dark)}
 .timeline div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .timeline span{font-weight:700}
@@ -75,7 +76,7 @@ nav a:hover,nav a:focus-visible{color:#fff;outline:none;text-decoration:underlin
 .creed dt{font-size:22px;font-weight:900}
 .creed dd{margin:4px 0 0}
 @media(min-width:900px){
-  .creed{grid-column:1/-1;margin-top:28px;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .creed{grid-column:1/-1;margin-top:28px;grid-template-columns:1fr 1fr;gap:36px 40px;align-items:start}
   .creed dl{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 }
 

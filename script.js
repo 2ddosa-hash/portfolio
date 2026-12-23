@@ -3,7 +3,9 @@
 {
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const lines = v => esc(v).replace(/\n/g, "<br>");
+  // 관리자에서 <br>이라고 적어도 줄바꿈으로 처리해요
+  const br = v => String(v ?? "").replace(/[ \t]*<br\s*\/?>[ \t]*\n?/gi, "\n");
+  const lines = v => esc(br(v)).replace(/\n/g, "<br>");
   const img = (src, alt, lazy = true) => src ? `<img src="${esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""}>` : `<span>${esc(alt)}</span>`;
   // 영상(mp4, webm)은 소리 없이 자동으로 반복 재생돼요
   const isVideo = src => /\.(mp4|webm)$/i.test(src || "");
@@ -83,7 +85,7 @@
   const [creedTop, ...creedRest] = String(creed.creedTitle || "").trim().split(/\n\s*\n/);
   const creedTitle = creedRest.length ? `<span>${lines(creedTop)}</span>${lines(creedRest.join("\n\n"))}` : lines(creedTop);
   // 본문의 첫 문장은 볼드. 여러 줄로 나눠 적어도 마침표가 나올 때까지 한 문장으로 묶어요
-  const creedLines = String(creed.creedText || "").split("\n").map(t => t.trim()).filter(Boolean);
+  const creedLines = br(creed.creedText).split("\n").map(t => t.trim()).filter(Boolean);
   const leadLen = creedLines.findIndex(t => /[.!?]$/.test(t)) + 1 || 1;
   const creedParas = `<p class="lead">${creedLines.slice(0, leadLen).map(esc).join("<br>")}</p>` + creedLines.slice(leadLen).map(t => `<p>${esc(t)}</p>`).join("");
   const creedBox = document.createElement("div"); creedBox.className = "creed";
