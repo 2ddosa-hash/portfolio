@@ -93,6 +93,22 @@
       <h4>${esc(p.title)}</h4>
       <p class="muted">${esc(p.summary)}</p>
     </button>`;
+  // AI 제작 과정 예시: 관리자 "AI 예시" 탭에서 고쳐요. 채운 칸만 보여요
+  const STAGES = ["초기 시안", "1차 수정", "최종 시안"], STEPS = ["기획", "AI 시안 생성", "수정", "최종 검수"];
+  // 예시는 여러 개를 넣을 수 있고, 넣은 순서대로 보여요 (예전 데이터의 EXAMPLE 하나도 그대로 읽어요)
+  const EX = typeof EXAMPLES !== "undefined" ? EXAMPLES : typeof EXAMPLE !== "undefined" ? [EXAMPLE] : [];
+  const okLink = v => /^https:\/\//.test(v || "") || /^[\w-]+(\/[\w-]+)*\.html$/.test(v || "");
+  const example = c => EX.filter(x => x && x.visible !== false && x.category === c.id).map(x => {
+    const stages = STAGES.map((name, k) => ({name, ...(x.stages?.[k] || {})})).filter(s => s.image);
+    const steps = STEPS.map((name, k) => [name, x.steps?.[k]]).filter(([, v]) => v);
+    const facts = [["AI가 한 일", x.ai], ["직접 한 일", x.hand], ["사용 도구", x.tools], ["시간 단축", x.timeSaved]].filter(([, v]) => v);
+    return `<article class="example${x.wide ? " wide" : ""}">
+      <header><small>AI 제작 과정</small><h3>${esc(x.title)}</h3>${x.summary ? `<p class="muted">${lines(x.summary)}</p>` : ""}</header>
+      ${stages.length ? `<div class="ex-stages">${stages.map(s => `<figure><button type="button" class="ex-zoom" aria-label="${esc(x.title)} ${s.name} 원본 크기로 보기"><img src="${esc(s.image)}" alt="${esc(x.title)} ${s.name}" loading="lazy"></button><figcaption><b>${s.name}</b>${s.ask ? `<q>${lines(s.ask)}</q>` : ""}${s.note ? `<span>${lines(s.note)}</span>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
+      ${okLink(x.link) ? `<a class="ex-link" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.linkText || "결과물 보기")} ↗</a>` : ""}
+      ${steps.length || facts.length ? `<table class="ex-table"><thead><tr><th scope="col">단계</th><th scope="col">내용</th></tr></thead><tbody>${steps.map(([k, v], i) => [`${i + 1}. ${k}`, v]).concat(facts).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${lines(v)}</td></tr>`).join("")}</tbody></table>` : ""}
+    </article>`;
+  }).join("");
   $("cats").innerHTML = CATEGORIES.map((c, i) => {
     const list = shown.filter(p => p.category === c.id);
     const types = (c.types || []).filter(t => list.some(p => p.type === t));
@@ -104,6 +120,7 @@
         </div>
         ${careerTable(c)}
         ${historyList(c)}
+        ${example(c)}
         ${types.length ? `<div class="chips" role="group" aria-label="${esc(c.ko)} 유형">${["전체", ...types].map((t, k) => `<button type="button" aria-pressed="${k === 0}" data-f="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
         <div class="grid">${list.map(card).join("") || `<p class="empty">곧 작업물이 올라옵니다.</p>`}</div>
       </div>
@@ -118,6 +135,19 @@
     g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     g.nextElementSibling.querySelectorAll(".card").forEach(c => c.hidden = b.dataset.f !== "전체" && c.dataset.type !== b.dataset.f);
   }));
+
+  // 제작 과정 이미지: 누르면 화면 전체에서 원본 크기로 보기
+  const full = document.createElement("dialog"); full.className = "full";
+  full.innerHTML = `<div class="full-top"><b></b><button type="button" class="x" aria-label="닫기">✕</button></div><div class="full-body" tabindex="0"><img alt=""></div>`;
+  document.body.append(full);
+  $("cats").addEventListener("click", e => {
+    const im = e.target.closest(".ex-zoom")?.querySelector("img"); if (!im) return;
+    const big = full.querySelector("img"); big.src = im.src; big.alt = im.alt;
+    full.querySelector("b").textContent = im.alt;
+    full.showModal(); full.querySelector(".full-body").scrollTo(0, 0); document.body.style.overflow = "hidden";
+  });
+  full.querySelector(".x").addEventListener("click", () => full.close());
+  full.addEventListener("close", () => { document.body.style.overflow = ""; });
 
   // 연락처
   const contacts = [];

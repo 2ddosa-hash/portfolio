@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 22. 오후 9:48:47
+// 마지막 저장: 2026. 12. 23. 오후 12:18:41
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -639,5 +639,44 @@ const PROJECTS = [
       "images/proposal-05-mxymntw1.jpg"
     ],
     "visible": true
+  }
+];
+
+const EXAMPLES = [
+  {
+    "category": "ai",
+    "visible": true,
+    "wide": true,
+    "title": "포근오븐 쇼핑몰 운영 대시보드",
+    "summary": "가상 판매 데이터 60일치로 매출, 이익, 광고, 재고를 한 화면에 정리한 자체 기획 작업입니다.",
+    "stages": [
+      {
+        "image": "images/ai-dashboard-initial.jpg",
+        "ask": "",
+        "note": "매출은 보이지만 얼마가 남는지는 알 수 없습니다."
+      },
+      {
+        "image": "images/ai-dashboard-revision.jpg",
+        "ask": "",
+        "note": "이익·광고·재고를 더했지만 무엇부터 볼지 알기 어렵습니다."
+      },
+      {
+        "image": "images/ai-dashboard-final.jpg",
+        "ask": "",
+        "note": "먼저 확인할 일을 맨 위에 올려 손해 보는 광고와 곧 떨어질 재고를 바로 알 수 있습니다."
+      }
+    ],
+    "steps": [
+      "쇼핑몰 운영자가 매출, 이익, 광고, 재고를 한 화면에서 확인하도록 목표를 잡았습니다.",
+      "상품 18개, 판매 채널 4곳의 가상 데이터를 만들고 매출 중심의 첫 화면을 잡았습니다.",
+      "재료비, 배송비, 수수료, 광고비를 뺀 이익을 계산하고 급한 순서대로 다시 배치했습니다.",
+      "기간과 채널을 바꿔도 합계가 맞는지, 휴대폰에서도 읽히는지 확인했습니다."
+    ],
+    "ai": "가상 데이터 생성, 이익과 재고 분석, 화면 디자인과 제작",
+    "hand": "",
+    "tools": "Claude",
+    "timeSaved": "",
+    "link": "projects/shop-dashboard.html",
+    "linkText": "전체 대시보드 보기"
   }
 ];
