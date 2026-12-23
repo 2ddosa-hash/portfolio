@@ -62,6 +62,19 @@ nav a:hover,nav a:focus-visible{color:#fff;outline:none;text-decoration:underlin
 .timeline span{font-weight:700}
 @media(max-width:520px){.timeline div{grid-template-columns:1fr;gap:2px}}
 @media(min-width:900px){.about .wrap{grid-template-columns:1fr 1fr 1.2fr;align-items:start}}
+/* 일하는 방식: ABOUT 아래쪽 전체 폭 */
+.creed{border-top:2px solid var(--dark);padding-top:40px;display:grid;gap:24px;word-break:keep-all}
+.creed h3{margin:0;font-size:clamp(30px,4.4vw,52px);font-weight:900;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.creed-text{display:grid;gap:12px}
+.creed .creed-text p{margin:0;max-width:34em;font-size:17px}
+.creed dl{margin:16px 0 0;display:grid}
+.creed dl div{border-top:1px solid var(--line);padding:18px 0}
+.creed dt{font-size:22px;font-weight:900}
+.creed dd{margin:4px 0 0}
+@media(min-width:900px){
+  .creed{grid-column:1/-1;margin-top:28px;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .creed dl{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+}
 
 /* category */
 .cat .wrap{padding-top:80px;padding-bottom:80px}

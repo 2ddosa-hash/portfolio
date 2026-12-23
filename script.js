@@ -71,6 +71,18 @@
   // 소개, 전체 경력
   $("about-photo").innerHTML = img(SITE.aboutPhoto, "작업 사진");
   $("about-text").innerHTML = lines(SITE.about);
+  // 일하는 방식: 관리자 "소개" 칸에서 고쳐요. 아직 저장한 적이 없으면 아래 문구를 보여 줘요
+  const creed = {...{
+    creedTitle: "AI의 속도에\n사람의 안목을 더합니다",
+    creedText: "AI로 누구나 쉽게 만드는 시대, 차이는 판단력에서 나온다고 생각합니다\n카드뉴스, 제안서, 쇼핑몰, 영상까지 AI를 폭넓게 활용하되, 문제를 진단하고 기준을 세워 완성하는 일은 직접 합니다",
+    creedSteps: ["기획 | 무엇을, 왜 만드는지 먼저 정의합니다", "활용 | 작업에 맞는 AI 도구를 골라 씁니다", "검증 | 사실을 확인하고 완성도를 책임집니다"]
+  }, ...SITE};
+  const creedSteps = (creed.creedSteps || []).map(l => l.split("|").map(v => v.trim())).filter(([k]) => k);
+  const creedBox = document.createElement("div"); creedBox.className = "creed";
+  creedBox.innerHTML = (creed.creedTitle ? `<h3>${lines(creed.creedTitle)}</h3>` : "") +
+    (creed.creedText ? `<div class="creed-text">${creed.creedText.split("\n").filter(t => t.trim()).map(t => `<p>${esc(t)}</p>`).join("")}</div>` : "") +
+    (creedSteps.length ? `<dl>${creedSteps.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "");
+  if (creedBox.innerHTML) document.querySelector(".about .wrap").append(creedBox);
   const catName = id => CATEGORIES.find(c => c.id === id)?.ko || "";
   $("timeline").innerHTML = CAREERS.map(r =>
     `<div><span>${esc(r.period)}</span><p style="margin:0">${esc(r.company)} · ${esc(r.role)}<br><small class="muted">${esc(r.categories.map(catName).join(", "))}</small></p></div>`).join("");
