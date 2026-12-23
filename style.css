@@ -231,3 +231,31 @@ footer{font-size:13px;color:#8f897e;padding:24px 0 40px;border-top:1px solid #2a
 .full-body img{flex:none;width:auto;height:auto;max-width:none;margin:0 auto auto}
 .full .x:focus-visible,.full-body:focus-visible{outline:2px solid var(--sub);outline-offset:-3px}
 .example.wide header p{max-width:none}
+/* 비교표: 시안 이미지 위. 오른쪽 열이 이 작업의 내용이에요 */
+.ex-cmp{margin:0 0 48px;table-layout:fixed}
+.ex-cmp td:nth-child(2){color:var(--muted)}
+.cat.dark .ex-cmp td:nth-child(2){color:#b9b2a6}
+.ex-cmp td:nth-child(3){font-weight:700}
+.ex-cmp thead th:nth-child(3){color:inherit;font-weight:700}
+@media(max-width:639px){.ex-cmp th:first-child{width:76px}.ex-cmp th,.ex-cmp td{padding-right:10px}}
+/* 제작 단계 그림: 화살표가 다음 단계로 이어져요. 휴대폰에서는 위에서 아래로 */
+.example .ex-flow{display:grid;margin:48px 0 0}
+.ex-flow .arrow{--c:#ddd5c7;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--c);color:#111;font-size:18px}
+.ex-flow li:nth-child(2) .arrow{--c:#c6bba9}
+.ex-flow li:nth-child(3) .arrow{--c:var(--sub)}
+.ex-flow li:last-child .arrow{--c:#111;color:#F2F0EB}
+.cat.dark .ex-flow li:last-child .arrow{--c:#F2F0EB;color:#111}
+.ex-flow svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ex-flow p{margin:0;text-align:center}
+@media(max-width:1023px){
+  .ex-flow .arrow{height:92px;padding:6px 0 0;clip-path:polygon(0 0,50% 18px,100% 0,100% calc(100% - 18px),50% 100%,0 calc(100% - 18px))}
+  .ex-flow li:first-child .arrow{clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),50% 100%,0 calc(100% - 18px))}
+  .ex-flow p{padding:8px 0 16px}
+}
+@media(min-width:1024px){
+  .example .ex-flow{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .ex-flow .arrow{height:104px;margin-right:-20px;padding-left:12px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%,28px 50%)}
+  .ex-flow li:first-child .arrow{padding-left:0;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%)}
+  .ex-flow li:last-child .arrow{margin-right:0}
+  .ex-flow p{padding:14px 12px 0 24px}
+}

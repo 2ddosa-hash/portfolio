@@ -95,6 +95,13 @@
     </button>`;
   // AI 제작 과정 예시: 관리자 "AI 예시" 탭에서 고쳐요. 채운 칸만 보여요
   const STAGES = ["초기 시안", "1차 수정", "최종 시안"], STEPS = ["기획", "AI 시안 생성", "수정", "최종 검수"];
+  // 단계 아이콘: 목표, 반짝임, 연필, 체크
+  const ICONS = [
+    `<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>`,
+    `<path d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8zM18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/>`,
+    `<path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5zM14.5 6l3.5 3.5"/>`,
+    `<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.2 9.5"/>`
+  ];
   // 예시는 여러 개를 넣을 수 있고, 넣은 순서대로 보여요 (예전 데이터의 EXAMPLE 하나도 그대로 읽어요)
   const EX = typeof EXAMPLES !== "undefined" ? EXAMPLES : typeof EXAMPLE !== "undefined" ? [EXAMPLE] : [];
   const okLink = v => /^https:\/\//.test(v || "") || /^[\w-]+(\/[\w-]+)*\.html$/.test(v || "");
@@ -102,11 +109,15 @@
     const stages = STAGES.map((name, k) => ({name, ...(x.stages?.[k] || {})})).filter(s => s.image);
     const steps = STEPS.map((name, k) => [name, x.steps?.[k]]).filter(([, v]) => v);
     const facts = [["AI가 한 일", x.ai], ["직접 한 일", x.hand], ["사용 도구", x.tools], ["시간 단축", x.timeSaved]].filter(([, v]) => v);
+    // 비교표: 한 줄에 "항목 | 왼쪽 | 오른쪽", 첫 줄은 제목
+    const [cmpHead, ...cmpRows] = (x.compare || []).map(l => l.split("|").map(v => v.trim())).filter(r => r.length > 1);
     return `<article class="example${x.wide ? " wide" : ""}">
       <header><small>AI 제작 과정</small><h3>${esc(x.title)}</h3>${x.summary ? `<p class="muted">${lines(x.summary)}</p>` : ""}</header>
+      ${cmpRows.length ? `<table class="ex-table ex-cmp"><thead><tr>${cmpHead.map(v => `<th scope="col">${esc(v)}</th>`).join("")}</tr></thead><tbody>${cmpRows.map(([k, ...v]) => `<tr><th scope="row">${esc(k)}</th>${v.map(t => `<td>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
       ${stages.length ? `<div class="ex-stages">${stages.map(s => `<figure><button type="button" class="ex-zoom" aria-label="${esc(x.title)} ${s.name} 원본 크기로 보기"><img src="${esc(s.image)}" alt="${esc(x.title)} ${s.name}" loading="lazy"></button><figcaption><b>${s.name}</b>${s.ask ? `<q>${lines(s.ask)}</q>` : ""}${s.note ? `<span>${lines(s.note)}</span>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
       ${okLink(x.link) ? `<a class="ex-link" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.linkText || "결과물 보기")} ↗</a>` : ""}
-      ${steps.length || facts.length ? `<table class="ex-table"><thead><tr><th scope="col">단계</th><th scope="col">내용</th></tr></thead><tbody>${steps.map(([k, v], i) => [`${i + 1}. ${k}`, v]).concat(facts).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${lines(v)}</td></tr>`).join("")}</tbody></table>` : ""}
+      ${steps.length ? `<ol class="ex-flow">${steps.map(([k, v]) => `<li><div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[STEPS.indexOf(k)]}</svg><b>${k}</b></div><p>${lines(v)}</p></li>`).join("")}</ol>` : ""}
+      ${facts.length ? `<table class="ex-table"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${lines(v)}</td></tr>`).join("")}</tbody></table>` : ""}
     </article>`;
   }).join("");
   $("cats").innerHTML = CATEGORIES.map((c, i) => {
