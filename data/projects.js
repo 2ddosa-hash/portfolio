@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 23. 오후 3:24:15
+// 마지막 저장: 2026. 12. 23. 오후 5:08:46
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -647,6 +647,31 @@ const PROJECTS = [
       "images/proposal-05-mxymntw1.jpg"
     ],
     "visible": true
+  },
+  {
+    "id": "ai-07",
+    "category": "ai",
+    "type": "AI 응용",
+    "title": "학원홍보 인스타그램 릴스용(38초)",
+    "summary": "AI로 학원홍보 릴스제작",
+    "client": "",
+    "role": "",
+    "overview": "고고영어학원_광고 인스타그램 릴스용",
+    "tasks": [
+      "클로드로 캐릭터, 배경설정, 스토리 구성",
+      "구글플로우에서 씬별 제작",
+      "캡컷에서 영상, 자막 작업"
+    ],
+    "result": "",
+    "tools": "",
+    "timeSaved": "",
+    "refined": "",
+    "link": "",
+    "images": [
+      "images/ai-07-mxzume7v.jpg",
+      "images/ai-07-mxzummtb.mp4"
+    ],
+    "visible": false
   }
 ];
 
