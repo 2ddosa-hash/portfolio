@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 23. 오후 5:16:13
+// 마지막 저장: 2026. 12. 23. 오후 7:28:20
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -672,6 +672,27 @@ const PROJECTS = [
       "images/ai-07-mxzuyuy9.mp4"
     ],
     "visible": true
+  },
+  {
+    "id": "ai-08",
+    "category": "ai",
+    "type": "AI 응용",
+    "title": "쏠카(가상브랜드)릴스광고영상",
+    "summary": "릴스광고 형식으로 영상제작",
+    "client": "",
+    "role": "",
+    "overview": "원하는 시간, 원하는 장소. 하늘에서 내려와 집 앞까지 찾아오는 카셰어링 서비스 콘셉트 광고",
+    "tasks": [],
+    "result": "",
+    "tools": "",
+    "timeSaved": "",
+    "refined": "",
+    "link": "",
+    "images": [
+      "images/ai-08-mxzzosl4.jpg",
+      "images/ai-08-mxzzoyrj.mp4"
+    ],
+    "visible": false
   }
 ];
 
