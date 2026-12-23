@@ -72,8 +72,8 @@
 
   // 소개, 전체 경력
   $("about-photo").innerHTML = img(SITE.aboutPhoto, "작업 사진");
-  // 소개 글의 첫 줄은 볼드로 보여 줘요
-  $("about-text").innerHTML = lines(SITE.about).replace(/^.+?(?=<br>|$)/, "<b>$&</b>");
+  // 소개 글의 첫 문단(빈 줄 전까지)은 볼드로 보여 줘요. 빈 줄이 없으면 첫 줄만 볼드예요
+  $("about-text").innerHTML = lines(SITE.about).replace(/^.+?(?=<br>\s*<br>)|^.+?(?=<br>|$)/, "<b>$&</b>");
   // 일하는 방식: 관리자 "소개" 칸에서 고쳐요. 아직 저장한 적이 없으면 아래 문구를 보여 줘요
   const creed = {...{
     creedTitle: "AI의 속도에\n사람의 안목을 더합니다",
