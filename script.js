@@ -82,9 +82,13 @@
   // 제목에 빈 줄이 있으면 빈 줄 위쪽을 ME와 같은 색으로 더 크게 보여 줘요
   const [creedTop, ...creedRest] = String(creed.creedTitle || "").trim().split(/\n\s*\n/);
   const creedTitle = creedRest.length ? `<span>${lines(creedTop)}</span>${lines(creedRest.join("\n\n"))}` : lines(creedTop);
+  // 본문의 첫 문장은 볼드. 여러 줄로 나눠 적어도 마침표가 나올 때까지 한 문장으로 묶어요
+  const creedLines = String(creed.creedText || "").split("\n").map(t => t.trim()).filter(Boolean);
+  const leadLen = creedLines.findIndex(t => /[.!?]$/.test(t)) + 1 || 1;
+  const creedParas = `<p class="lead">${creedLines.slice(0, leadLen).map(esc).join("<br>")}</p>` + creedLines.slice(leadLen).map(t => `<p>${esc(t)}</p>`).join("");
   const creedBox = document.createElement("div"); creedBox.className = "creed";
   creedBox.innerHTML = (creed.creedTitle ? `<h3>${creedTitle}</h3>` : "") +
-    (creed.creedText ? `<div class="creed-text">${creed.creedText.split("\n").filter(t => t.trim()).map(t => `<p>${esc(t)}</p>`).join("")}</div>` : "") +
+    (creed.creedText ? `<div class="creed-text">${creedParas}</div>` : "") +
     (creedSteps.length ? `<dl>${creedSteps.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "");
   if (creedBox.innerHTML) document.querySelector(".about .wrap").append(creedBox);
   const catName = id => CATEGORIES.find(c => c.id === id)?.ko || "";
