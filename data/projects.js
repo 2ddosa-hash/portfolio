@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 23. 오후 7:28:20
+// 마지막 저장: 2026. 12. 23. 오후 8:27:57
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -682,17 +682,50 @@ const PROJECTS = [
     "client": "",
     "role": "",
     "overview": "원하는 시간, 원하는 장소. 하늘에서 내려와 집 앞까지 찾아오는 카셰어링 서비스 콘셉트 광고",
-    "tasks": [],
+    "tasks": [
+      "기획: \"원하는 시간, 원하는 장소로 찾아가는 차\"라는 주제로 이야기와 장면 구성",
+      "브랜딩: 가상 브랜드 '쏠카 SSOLCAR'의 이름과 문구 결정",
+      "기준 이미지 제작: 엄마, 아이, 자동차의 모습을 먼저 정해 장면마다 통일",
+      "영상 생성: Google Flow로 장면별 4초 영상 제작"
+    ],
     "result": "",
     "tools": "",
     "timeSaved": "",
     "refined": "",
     "link": "",
     "images": [
-      "images/ai-08-mxzzosl4.jpg",
-      "images/ai-08-mxzzoyrj.mp4"
+      "images/ai-08-mxzztav0.jpg",
+      "images/ai-08-mxzztqq8.mp4"
     ],
-    "visible": false
+    "visible": true
+  },
+  {
+    "id": "ai-09",
+    "category": "ai",
+    "type": "AI 응용",
+    "title": "화장품 용기 및 패키지 디자인",
+    "summary": "가상 브랜드 콘셉트 디자인 (개인 작업)",
+    "client": "",
+    "role": "",
+    "overview": "bargo는 맑은 수분감을 눈으로 느낄 수 있게 만든 스킨케어 브랜드입니다. 세럼 용기 하나에서 출발해 미스트와 크림으로 제품군을 넓혔고, 유리, 물, 석재, 초록 잎을 활용해 모든 이미지에 깨끗하고 차분한 분위기를 담았습니다.\n\n로고·브랜드 스타일, 제품 3종, 단상자 패키지, 광고 비주얼, 콘셉트 도면",
+    "tasks": [
+      "브랜드 콘셉트 → 로고·색상 → 용기 디자인 → 제품 3종 확장 → 단상자 패키지 → 광고 컷 → 콘셉트 도면 → 보고서 정리"
+    ],
+    "result": "",
+    "tools": "",
+    "timeSaved": "",
+    "refined": "",
+    "link": "",
+    "images": [
+      "images/ai-09-my01sqie.jpg",
+      "images/ai-09-my01t38l.jpg",
+      "images/ai-09-my01t604.jpg",
+      "images/ai-09-my01t860.jpg",
+      "images/ai-09-my01taem.jpg",
+      "images/ai-09-my01tcfr.png",
+      "images/ai-09-my01ten9.png"
+    ],
+    "visible": true
   }
 ];
 
