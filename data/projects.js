@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 23. 오후 1:20:58
+// 마지막 저장: 2026. 12. 23. 오후 3:24:15
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -572,13 +572,16 @@ const PROJECTS = [
     "id": "ai-05",
     "category": "ai",
     "type": "AI 응용",
-    "title": "회사소개서 / PPT 디자인",
-    "summary": "기존 소개서 제작, 리디자인 방향 설정과 검토",
+    "title": "학원운영 방안 보고서",
+    "summary": "학생관리부터 홍보운영, 학원행정운영 까지 관리하는 보고서",
     "client": "",
     "role": "",
-    "overview": "글로 빽빽하던 14쪽 회사소개서를 인포그래픽 중심의 23쪽으로 다시 디자인",
+    "overview": "학생관리/주도학습 관리 대시보드\n홍보운영방안(카드뉴스 예시안)/블로그. 릴스등\n마케팅 보고자료서",
     "tasks": [
-      "AI를 활용해 그림으로 먼저 이해되는 소개서 리디자인"
+      "마케팅 방안 10가지 초안 작성",
+      "정부 통계와 광고 규정 검색, 출처 정리",
+      "예시 데이터와 그래프 제작",
+      "순서와 디자인 규칙을 스킬로 정리"
     ],
     "result": "",
     "tools": "사용한 AI 도구 이름",
@@ -586,8 +589,11 @@ const PROJECTS = [
     "refined": "사람이 직접 고친 부분",
     "link": "",
     "images": [
-      "images/ai-05-mxzl3zai.jpg",
-      "images/ai-05-mxzl43pb.jpg"
+      "images/ai-05-mxzqymim.png",
+      "images/ai-05-mxzqyr1b.png",
+      "images/ai-05-mxzqyv9k.png",
+      "images/ai-05-mxzqyy93.jpg",
+      "images/ai-05-mxzqz0da.png"
     ],
     "visible": true
   },
