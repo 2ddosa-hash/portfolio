@@ -1,7 +1,7 @@
 // 포트폴리오 데이터 파일
 // 관리자 페이지(admin.html)에서 수정하고 저장하면 이 파일이 새로 만들어집니다.
 // 직접 고칠 때는 따옴표와 쉼표를 지우지 않도록 주의하세요.
-// 마지막 저장: 2026. 12. 23. 오후 1:18:04
+// 마지막 저장: 2026. 12. 23. 오후 1:20:58
 
 const SITE = {
   "name": "SUNNY(하현선)",
@@ -215,13 +215,13 @@ const PROJECTS = [
     "id": "proposal-06",
     "category": "proposal",
     "type": "",
-    "title": "송산 과적검문소 시스템 개선 사업",
-    "summary": "사업보고소 발표 자료",
+    "title": "용인시 버스안내 전광판 및 UI",
+    "summary": "용인시 버스안내 전광판 및 UI 보고자료",
     "client": "",
     "role": "",
-    "overview": "사업보고소 발표 자료",
+    "overview": "전광판 함체 디자인\nBIS UI/UX",
     "tasks": [
-      "전체 내용 디자인 및 인쇄까지 전체 공정"
+      "함체 3D디자인 및 표출화면 레이아웃 / UI 디자인"
     ],
     "result": "",
     "tools": "",
@@ -229,9 +229,11 @@ const PROJECTS = [
     "refined": "",
     "link": "",
     "images": [
-      "images/proposal-06-mxyn14rn.jpg",
-      "images/proposal-06-mxyn17cd.jpg",
-      "images/proposal-06-mxyn1jck.jpg"
+      "images/proposal-06-mxzmk595.jpg",
+      "images/proposal-06-mxzmk90u.jpg",
+      "images/proposal-06-mxzmkb9a.jpg",
+      "images/proposal-06-mxzmkdvk.jpg",
+      "images/proposal-06-mxzmkgfe.jpg"
     ],
     "visible": true
   },
