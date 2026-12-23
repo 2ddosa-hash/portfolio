@@ -70,7 +70,8 @@
 
   // 소개, 전체 경력
   $("about-photo").innerHTML = img(SITE.aboutPhoto, "작업 사진");
-  $("about-text").innerHTML = lines(SITE.about);
+  // 소개 글의 첫 줄은 볼드로 보여 줘요
+  $("about-text").innerHTML = lines(SITE.about).replace(/^.+?(?=<br>|$)/, "<b>$&</b>");
   // 일하는 방식: 관리자 "소개" 칸에서 고쳐요. 아직 저장한 적이 없으면 아래 문구를 보여 줘요
   const creed = {...{
     creedTitle: "AI의 속도에\n사람의 안목을 더합니다",
@@ -78,8 +79,11 @@
     creedSteps: ["기획 | 무엇을, 왜 만드는지 먼저 정의합니다", "활용 | 작업에 맞는 AI 도구를 골라 씁니다", "검증 | 사실을 확인하고 완성도를 책임집니다"]
   }, ...SITE};
   const creedSteps = (creed.creedSteps || []).map(l => l.split("|").map(v => v.trim())).filter(([k]) => k);
+  // 제목에 빈 줄이 있으면 빈 줄 위쪽을 ME와 같은 색으로 더 크게 보여 줘요
+  const [creedTop, ...creedRest] = String(creed.creedTitle || "").trim().split(/\n\s*\n/);
+  const creedTitle = creedRest.length ? `<span>${lines(creedTop)}</span>${lines(creedRest.join("\n\n"))}` : lines(creedTop);
   const creedBox = document.createElement("div"); creedBox.className = "creed";
-  creedBox.innerHTML = (creed.creedTitle ? `<h3>${lines(creed.creedTitle)}</h3>` : "") +
+  creedBox.innerHTML = (creed.creedTitle ? `<h3>${creedTitle}</h3>` : "") +
     (creed.creedText ? `<div class="creed-text">${creed.creedText.split("\n").filter(t => t.trim()).map(t => `<p>${esc(t)}</p>`).join("")}</div>` : "") +
     (creedSteps.length ? `<dl>${creedSteps.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "");
   if (creedBox.innerHTML) document.querySelector(".about .wrap").append(creedBox);

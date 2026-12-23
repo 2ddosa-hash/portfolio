@@ -64,9 +64,11 @@ nav a:hover,nav a:focus-visible{color:#fff;outline:none;text-decoration:underlin
 @media(min-width:900px){.about .wrap{grid-template-columns:1fr 1fr 1.2fr;align-items:start}}
 /* 일하는 방식: ABOUT 아래쪽 전체 폭 */
 .creed{border-top:2px solid var(--dark);padding-top:40px;display:grid;gap:24px;word-break:keep-all}
-.creed h3{margin:0;font-size:clamp(30px,4.4vw,52px);font-weight:900;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.creed h3{margin:0;font-size:clamp(24px,3.2vw,38px);font-weight:900;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.creed h3 span{display:block;margin-bottom:.8em;font-size:clamp(28px,3.8vw,44px);color:var(--sub)}
 .creed-text{display:grid;gap:12px}
 .creed .creed-text p{margin:0;max-width:34em;font-size:17px}
+.creed .creed-text p:first-child{font-weight:700}
 .creed dl{margin:16px 0 0;display:grid}
 .creed dl div{border-top:1px solid var(--line);padding:18px 0}
 .creed dt{font-size:22px;font-weight:900}
@@ -78,6 +80,9 @@ nav a:hover,nav a:focus-visible{color:#fff;outline:none;text-decoration:underlin
 
 /* category */
 .cat .wrap{padding-top:80px;padding-bottom:80px}
+/* ABOUT과 첫 분야 사이 구분선 */
+#cats .cat:first-child:not(.dark) .wrap{position:relative}
+#cats .cat:first-child:not(.dark) .wrap::before{content:"";position:absolute;top:0;left:20px;right:20px;border-top:2px solid var(--dark)}
 .cat-head{display:grid;gap:20px;margin-bottom:40px}
 .cat-head .big{font-size:clamp(56px,10vw,128px)}
 .cat-head .no{font-family:Anton;font-size:18px;color:var(--sub);margin:0 0 8px}
