@@ -68,7 +68,8 @@ nav a:hover,nav a:focus-visible{color:#fff;outline:none;text-decoration:underlin
 .creed h3 span{display:block;margin-bottom:.8em;font-size:clamp(28px,3.8vw,44px);color:var(--sub)}
 .creed-text{display:grid;gap:12px}
 .creed .creed-text p{margin:0;max-width:34em;font-size:17px}
-.creed .creed-text p:first-child{font-weight:700}
+.creed .creed-text p:first-child{font-weight:700;font-size:18px;line-height:1.6;text-wrap:balance}
+#about-text b{display:inline-block;font-size:18px;line-height:1.6;word-break:keep-all;text-wrap:balance}
 .creed dl{margin:16px 0 0;display:grid}
 .creed dl div{border-top:1px solid var(--line);padding:18px 0}
 .creed dt{font-size:22px;font-weight:900}
