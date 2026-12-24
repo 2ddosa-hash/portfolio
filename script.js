@@ -67,7 +67,7 @@
 
   // 목차
   $("toc").innerHTML = CATEGORIES.map((c, i) =>
-    `<li><a href="#${esc(c.id)}"><em>${catNo(i)}</em><b>${esc(c.ko)}</b><span>프로젝트 ${shown.filter(p => p.category === c.id).length}</span></a></li>`).join("") +
+    `<li><a href="#${esc(c.id)}"><em>${catNo(i)}</em><b>${esc(c.ko)}</b><span>대표 프로젝트</span></a></li>`).join("") +
     `<li><a href="#about"><em>+</em><b>자기소개 · 경력</b><span>ABOUT</span></a></li>`;
 
   // 소개, 전체 경력
@@ -94,8 +94,14 @@
     (creedSteps.length ? `<dl>${creedSteps.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "");
   if (creedBox.innerHTML) document.querySelector(".about .wrap").append(creedBox);
   const catName = id => CATEGORIES.find(c => c.id === id)?.ko || "";
+  // 경력 설명: 관리자 "담당 업무"에 적은 글을 그대로 보여 줘요. 비어 있으면 카테고리 이름, 직책과 똑같은 글이면 생략해요
+  const careerNote = r => {
+    const text = String(r.duties || "").trim();
+    if (!text) return esc(r.categories.map(catName).join(", "));
+    return text === String(r.role || "").trim() ? "" : lines(text);
+  };
   $("timeline").innerHTML = CAREERS.map(r =>
-    `<div><span>${esc(r.period)}</span><p style="margin:0">${esc(r.company)} · ${esc(r.role)}<br><small class="muted">${esc(r.categories.map(catName).join(", "))}</small></p></div>`).join("");
+    `<div><span>${esc(r.period)}</span><p style="margin:0">${esc(r.company)} · ${esc(r.role)}<br><small class="muted">${careerNote(r)}</small></p></div>`).join("");
 
   // 분야별 섹션
   const careerTable = c => {
@@ -105,7 +111,7 @@
       <thead><tr><th></th><th>회사</th><th>기간</th><th>역할 · 담당 업무</th></tr></thead>
       <tbody>${rows.map((r, i) => `<tr><td><span class="n">${i + 1}</span></td><td><b>${esc(r.company)}</b></td><td>${esc(r.period)}</td><td>${esc(r.role)}<br><span class="muted">${lines(r.duties)}</span></td></tr>`).join("")}</tbody></table>`;
   };
-  const historyList = c => !(c.history || []).length ? "" : `<div class="history"><h4>진행 프로젝트 <span>${c.history.length}</span></h4><ol>${c.history.map(line => {
+  const historyList = c => !(c.history || []).length ? "" : `<div class="history"><h4>대표 프로젝트</h4><ol>${c.history.map(line => {
       const [name, when, who] = line.replace(/^[-·•\s]+/, "").split("|").map(x => x.trim()).filter(Boolean);
       return `<li><b>${esc(name)}</b>${when ? `<span>${esc(when)}</span>` : ""}${who ? `<span>${esc(who)}</span>` : ""}</li>`;
     }).join("")}</ol></div>`;

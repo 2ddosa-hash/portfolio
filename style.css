@@ -98,12 +98,19 @@ nav a:hover,nav a:focus-visible{color:#fff;outline:none;text-decoration:underlin
 .cat.dark .career thead th{color:#b9b2a6}
 .career .n{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid currentColor;border-radius:50%;font-size:13px}
 @media(max-width:640px){.career thead{display:none}.career tr{display:grid;grid-template-columns:40px 1fr;padding:10px 0;border-bottom:1px solid var(--line)}.career td{border:0;padding:2px 0}.career td:first-child{grid-row:span 3}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 24px}
-.chips button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border:1px solid #4a4843;background:none;color:inherit;border-radius:20px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--sub);border-color:var(--sub);color:#111;font-weight:700}
-.chips button:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
-.grid{display:grid;grid-template-columns:1fr;gap:28px 20px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 유형 필터: 탭 모양 (선택된 탭은 아래 선과 이어진 검은 바탕) */
+.chips{display:flex;gap:4px;margin:-16px 0 24px;border-bottom:2px solid var(--dark);overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:1 0 0;white-space:nowrap;font:inherit;font-size:15px;font-weight:500;min-height:46px;padding:0 22px;border:0;border-radius:0;background:#e2dcd0;color:var(--muted);cursor:pointer}
+.chips button:hover{color:var(--text)}
+.chips button[aria-pressed=true]{background:var(--dark);color:#F2F0EB}
+.chips button:focus-visible{outline:2px solid var(--sub);outline-offset:-4px}
+.cat.dark .chips{border-color:#F2F0EB}
+.cat.dark .chips button{background:#2a2a2a;color:#b9b2a6}
+.cat.dark .chips button[aria-pressed=true]{background:#F2F0EB;color:#111}
+@media(max-width:520px){.chips{gap:2px}.chips button{flex:1 0 auto;font-size:14px;padding:0 8px}}
+.grid{display:grid;grid-template-columns:1fr;gap:52px 20px}
+@media(min-width:640px){.grid{row-gap:72px;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{text-decoration:none;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .card:focus-visible{outline:2px solid var(--sub);outline-offset:6px}
